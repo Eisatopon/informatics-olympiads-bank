@@ -7,7 +7,12 @@
 <meta name="description" content="A searchable archive of informatics olympiad tasks — the International Olympiad in Informatics (IOI) first, then EGOI, BOI, CEOI, APIO, USACO, JOI, COCI, POI and national olympiads — in English, task statements only, with constraints, subtasks and sample tests. Build a printable task set.">
 <meta name="theme-color" content="#161b22">
 <link rel="icon" type="image/png" href="assets/eisatopon-logo.png">
-<link rel="apple-touch-icon" href="assets/eisatopon-logo.png">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Antikythera">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="canonical" href="https://antikythera.eisatopon.gr/">
 <!-- Link previews (Facebook, X, LinkedIn, Reddit, Viber, WhatsApp) -->
 <meta property="og:type" content="website">
@@ -3185,6 +3190,8 @@ try {
 } catch (e) { /* no paint timing: the timer below starts the page */ }
 setTimeout(start, document.hidden ? 0 : 1000);
 })();
+// installable app: register the service worker after the page has loaded (sw.js)
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 3000));
 </script>
 </body>
 </html>
