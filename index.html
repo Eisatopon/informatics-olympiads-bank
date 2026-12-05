@@ -118,6 +118,7 @@
 .f-icpcwf { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-nwerc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-bapc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
+.f-dapc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-ncpc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-gcpc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-pacnw { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
@@ -588,7 +589,7 @@ dialog p { color: var(--muted); font-size: .92rem; }
    "@type": "Dataset",
    "@id": "https://antikythera.eisatopon.gr/#dataset",
    "name": "Antikythera – World Informatics Olympiads Bank",
-   "description": "Informatics olympiad tasks in English, task statements only (input/output formats, constraints, subtasks and sample tests; no solutions or test data), 1974–2027, from the official archives of the organisers. Competitions: International Olympiad in Informatics (IOI); Central European Olympiad in Informatics (CEOI); Asia-Pacific Informatics Olympiad (APIO); Baltic Olympiad in Informatics (BOI); Canadian Computing Competition (CCC); Canadian Computing Olympiad (CCO); Croatian Open Competition in Informatics (COCI); Croatia — Croatian Olympiad in Informatics (HIO) and national competitions; India — Indian National Olympiad in Informatics (INOI), Zonal Computing Olympiad (ZCO) and Zonal Informatics Olympiad (ZIO); Japanese Olympiad in Informatics (JOI), Final Round; Singapore National Olympiad in Informatics (NOI); National Olympiad in Informatics Philippines (NOI.PH); British Informatics Olympiad (BIO); New Zealand Informatics Competition (NZIC); Polish Olympiad in Informatics (POI, Olimpiada Informatyczna); Japanese Olympiad in Informatics (JOI), Spring Training Camp; JOI Open Contest; USA Computing Olympiad (USACO); European Girls' Olympiad in Informatics (EGOI); International Zhautykov Olympiad (IZhO), Computer Science; ICPC World Finals; ICPC Northern Eurasia Finals (NERC / NEERC); ICPC Northwestern Europe Regional Contest (NWERC); Benelux Algorithm Programming Contest (BAPC); Nordic Collegiate Programming Contest (NCPC); German Collegiate Programming Contest (GCPC); ICPC Pacific Northwest Regional Contest (Division 1); ICPC East Central North America Regional Contest (ECNA); ICPC Southwestern Europe Regional Contest (SWERC); ICPC Central Europe Regional Contest (CERC); CTU Open Contest (Prague); Cyprus Pancyprian Examinations, Computer Science (Πληροφορική, code 15); Greek Panhellenic Examinations, Computer Science (Πληροφορική, General Lyceum); European Junior Olympiad in Informatics (EJOI); InfO(1) Cup (Romania).",
+   "description": "Informatics olympiad tasks in English, task statements only (input/output formats, constraints, subtasks and sample tests; no solutions or test data), 1974–2027, from the official archives of the organisers. Competitions: International Olympiad in Informatics (IOI); Central European Olympiad in Informatics (CEOI); Asia-Pacific Informatics Olympiad (APIO); Baltic Olympiad in Informatics (BOI); Canadian Computing Competition (CCC); Canadian Computing Olympiad (CCO); Croatian Open Competition in Informatics (COCI); Croatia — Croatian Olympiad in Informatics (HIO) and national competitions; India — Indian National Olympiad in Informatics (INOI), Zonal Computing Olympiad (ZCO) and Zonal Informatics Olympiad (ZIO); Japanese Olympiad in Informatics (JOI), Final Round; Singapore National Olympiad in Informatics (NOI); National Olympiad in Informatics Philippines (NOI.PH); British Informatics Olympiad (BIO); New Zealand Informatics Competition (NZIC); Polish Olympiad in Informatics (POI, Olimpiada Informatyczna); Japanese Olympiad in Informatics (JOI), Spring Training Camp; JOI Open Contest; USA Computing Olympiad (USACO); European Girls' Olympiad in Informatics (EGOI); International Zhautykov Olympiad (IZhO), Computer Science; ICPC World Finals; ICPC Northern Eurasia Finals (NERC / NEERC); ICPC Northwestern Europe Regional Contest (NWERC); Benelux Algorithm Programming Contest (BAPC); Delft Algorithm Programming Contest (DAPC), preliminaries of the BAPC; Nordic Collegiate Programming Contest (NCPC); German Collegiate Programming Contest (GCPC); ICPC Pacific Northwest Regional Contest (Division 1); ICPC East Central North America Regional Contest (ECNA); ICPC Southwestern Europe Regional Contest (SWERC); ICPC Central Europe Regional Contest (CERC); CTU Open Contest (Prague); Cyprus Pancyprian Examinations, Computer Science (Πληροφορική, code 15); Greek Panhellenic Examinations, Computer Science (Πληροφορική, General Lyceum); European Junior Olympiad in Informatics (EJOI); InfO(1) Cup (Romania).",
    "url": "https://antikythera.eisatopon.gr/",
    "keywords": [
     "informatics",
@@ -618,6 +619,7 @@ dialog p { color: var(--muted); font-size: .92rem; }
     "ICPC Northern Eurasia Finals (NERC / NEERC)",
     "ICPC Northwestern Europe Regional Contest (NWERC)",
     "Benelux Algorithm Programming Contest (BAPC)",
+    "Delft Algorithm Programming Contest (DAPC), preliminaries of the BAPC",
     "Nordic Collegiate Programming Contest (NCPC)",
     "German Collegiate Programming Contest (GCPC)",
     "ICPC Pacific Northwest Regional Contest (Division 1)",
@@ -676,6 +678,7 @@ dialog p { color: var(--muted); font-size: .92rem; }
     "https://chipcie.wisv.ch/archive/nwerc/",
     "https://bapc.eu",
     "https://chipcie.wisv.ch/archive/bapc/",
+    "https://chipcie.wisv.ch/archive/dapc/",
     "https://nordic.icpc.io/",
     "https://gcpc.nwerc.eu/materials",
     "https://2025.gcpc.nwerc.eu/materials",
@@ -929,10 +932,10 @@ const BASE = './';
 // Figures are linked inside the statements with their published raw URL; a local copy shows its own images/.
 const RAW = 'https://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/';
 // Bump on every data change so browsers never mix old and new files.
-const DATA_VERSION = '20261205-nwerc-1';
+const DATA_VERSION = '20261205-dapc-1';
 const FIRST = 1989, LAST = 2026;
 const REGIONS = [['europe', 'Europe'], ['asia', 'Asia'], ['americas', 'Americas'], ['africa', 'Africa'], ['oceania', 'Oceania'], ['world', 'World'], ['other', 'Other']];
-const REGION_OF = { ioi: 'world', egoi: 'world', boi: 'europe', ceoi: 'europe', apio: 'asia', coci: 'europe', hio: 'europe', joi: 'asia', sgnoi: 'asia', noiph: 'asia', nzic: 'oceania', inoi: 'asia', bio: 'europe', poi: 'europe', joisc: 'asia', joiopen: 'asia', usaco: 'americas', ccc: 'americas', cco: 'americas', ejoi: 'world', info1cup: 'world', neerc: 'europe', icpcwf: 'world', izho: 'world', nwerc: 'europe', bapc: 'europe', ncpc: 'europe', gcpc: 'europe', pacnw: 'americas', ecna: 'americas', swerc: 'europe', cerc: 'europe', ctuopen: 'europe', cypan: 'europe', grpan: 'europe' };
+const REGION_OF = { ioi: 'world', egoi: 'world', boi: 'europe', ceoi: 'europe', apio: 'asia', coci: 'europe', hio: 'europe', joi: 'asia', sgnoi: 'asia', noiph: 'asia', nzic: 'oceania', inoi: 'asia', bio: 'europe', poi: 'europe', joisc: 'asia', joiopen: 'asia', usaco: 'americas', ccc: 'americas', cco: 'americas', ejoi: 'world', info1cup: 'world', neerc: 'europe', icpcwf: 'world', izho: 'world', nwerc: 'europe', bapc: 'europe', dapc: 'europe', ncpc: 'europe', gcpc: 'europe', pacnw: 'americas', ecna: 'americas', swerc: 'europe', cerc: 'europe', ctuopen: 'europe', cypan: 'europe', grpan: 'europe' };
 const regionOf = key => REGION_OF[key] || 'other';
 const PAGE = 20;
 const STORAGE_KEY = 'eisatopon-informatics:set:v1';  // same origin as the other banks: keep the keys apart
@@ -962,6 +965,7 @@ const COUNTRIES = [
     { key: 'neerc', name: 'ICPC NERC', flag: '🎓', file: 'NEERC-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC Northern Eurasia Finals (NERC; until 2018 the Northeastern European Regional Contest, NEERC), the university contest; the year is the year of the contest (held in December)' },
     { key: 'nwerc', name: 'ICPC NWERC', flag: '🎓', file: 'NWERC-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC Northwestern Europe Regional Contest; statements © the NWERC juries, licensed CC BY-SA' },
     { key: 'bapc', name: 'BAPC', flag: '🎓', file: 'BAPC-problems.json', kind: 'years', scope: 'undergraduate', full: 'Benelux Algorithm Programming Contest; statements © the BAPC juries, licensed CC BY-SA' },
+    { key: 'dapc', name: 'DAPC', flag: '🎓', file: 'DAPC-problems.json', kind: 'years', scope: 'undergraduate', full: 'Delft Algorithm Programming Contest (BAPC preliminaries); statements © the BAPC juries, licensed CC BY-SA' },
     { key: 'ncpc', name: 'NCPC', flag: '🎓', file: 'NCPC-problems.json', kind: 'years', scope: 'undergraduate', full: 'Nordic Collegiate Programming Contest (ICPC)' },
     { key: 'gcpc', name: 'GCPC', flag: '🎓', file: 'GCPC-problems.json', kind: 'years', scope: 'undergraduate', full: 'German Collegiate Programming Contest' },
     { key: 'pacnw', name: 'ICPC Pacific Northwest', flag: '🎓', file: 'PACNW-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC Pacific Northwest Regional Contest, Division 1 (the year is the season start, e.g. 2022 = the regional held in spring 2023)' },
@@ -1973,6 +1977,7 @@ const ORGANISERS = {
     poi: ['the Main Committee of the Polish Olympiad in Informatics (Olimpiada Informatyczna)', 'Polish Olympiad in Informatics (OI)'],
     nwerc: ['the NWERC jury (ICPC Northwestern Europe)', 'NWERC jury', 'licensed CC BY-SA 4.0 where stated'],
     bapc: ['the BAPC jury', 'BAPC jury', 'licensed CC BY-SA 4.0'],
+    dapc: ['the BAPC jury (DAPC)', 'BAPC jury', 'licensed CC BY-SA 4.0'],
     ncpc: ['the NCPC jury (Nordic Collegiate Programming Contest)', 'NCPC jury'],
     gcpc: ['the GCPC jury (German Collegiate Programming Contest)', 'GCPC jury'],
     pacnw: ['the ICPC Pacific Northwest Region', 'ICPC Pacific Northwest Region'],
