@@ -125,6 +125,7 @@
 .f-ecna { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-swerc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-cerc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
+.f-euc { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-ctuopen { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-cypan { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
 .f-grpan { --f: var(--icpc); --f-ink: var(--icpc-ink); --f-tint: var(--icpc-tint); }
@@ -589,7 +590,7 @@ dialog p { color: var(--muted); font-size: .92rem; }
    "@type": "Dataset",
    "@id": "https://antikythera.eisatopon.gr/#dataset",
    "name": "Antikythera – World Informatics Olympiads Bank",
-   "description": "Informatics olympiad tasks in English, task statements only (input/output formats, constraints, subtasks and sample tests; no solutions or test data), 1974–2027, from the official archives of the organisers. Competitions: International Olympiad in Informatics (IOI); Central European Olympiad in Informatics (CEOI); Asia-Pacific Informatics Olympiad (APIO); Baltic Olympiad in Informatics (BOI); Canadian Computing Competition (CCC); Canadian Computing Olympiad (CCO); Croatian Open Competition in Informatics (COCI); Croatia — Croatian Olympiad in Informatics (HIO) and national competitions; India — Indian National Olympiad in Informatics (INOI), Zonal Computing Olympiad (ZCO) and Zonal Informatics Olympiad (ZIO); Japanese Olympiad in Informatics (JOI), Final Round; Singapore National Olympiad in Informatics (NOI); National Olympiad in Informatics Philippines (NOI.PH); British Informatics Olympiad (BIO); New Zealand Informatics Competition (NZIC); Polish Olympiad in Informatics (POI, Olimpiada Informatyczna); Japanese Olympiad in Informatics (JOI), Spring Training Camp; JOI Open Contest; USA Computing Olympiad (USACO); European Girls' Olympiad in Informatics (EGOI); International Zhautykov Olympiad (IZhO), Computer Science; ICPC World Finals; ICPC Northern Eurasia Finals (NERC / NEERC); ICPC Northwestern Europe Regional Contest (NWERC); Benelux Algorithm Programming Contest (BAPC); Delft Algorithm Programming Contest (DAPC), preliminaries of the BAPC; Nordic Collegiate Programming Contest (NCPC); German Collegiate Programming Contest (GCPC); ICPC Pacific Northwest Regional Contest (Division 1); ICPC East Central North America Regional Contest (ECNA); ICPC Southwestern Europe Regional Contest (SWERC); ICPC Central Europe Regional Contest (CERC); CTU Open Contest (Prague); Cyprus Pancyprian Examinations, Computer Science (Πληροφορική, code 15); Greek Panhellenic Examinations, Computer Science (Πληροφορική, General Lyceum); European Junior Olympiad in Informatics (EJOI); InfO(1) Cup (Romania).",
+   "description": "Informatics olympiad tasks in English, task statements only (input/output formats, constraints, subtasks and sample tests; no solutions or test data), 1974–2027, from the official archives of the organisers. Competitions: International Olympiad in Informatics (IOI); Central European Olympiad in Informatics (CEOI); Asia-Pacific Informatics Olympiad (APIO); Baltic Olympiad in Informatics (BOI); Canadian Computing Competition (CCC); Canadian Computing Olympiad (CCO); Croatian Open Competition in Informatics (COCI); Croatia — Croatian Olympiad in Informatics (HIO) and national competitions; India — Indian National Olympiad in Informatics (INOI), Zonal Computing Olympiad (ZCO) and Zonal Informatics Olympiad (ZIO); Japanese Olympiad in Informatics (JOI), Final Round; Singapore National Olympiad in Informatics (NOI); National Olympiad in Informatics Philippines (NOI.PH); British Informatics Olympiad (BIO); New Zealand Informatics Competition (NZIC); Polish Olympiad in Informatics (POI, Olimpiada Informatyczna); Japanese Olympiad in Informatics (JOI), Spring Training Camp; JOI Open Contest; USA Computing Olympiad (USACO); European Girls' Olympiad in Informatics (EGOI); International Zhautykov Olympiad (IZhO), Computer Science; ICPC World Finals; ICPC Northern Eurasia Finals (NERC / NEERC); ICPC Northwestern Europe Regional Contest (NWERC); Benelux Algorithm Programming Contest (BAPC); Delft Algorithm Programming Contest (DAPC), preliminaries of the BAPC; Nordic Collegiate Programming Contest (NCPC); German Collegiate Programming Contest (GCPC); ICPC Pacific Northwest Regional Contest (Division 1); ICPC East Central North America Regional Contest (ECNA); ICPC Southwestern Europe Regional Contest (SWERC); ICPC Central Europe Regional Contest (CERC); ICPC Europe Championship (EUC); CTU Open Contest (Prague); Cyprus Pancyprian Examinations, Computer Science (Πληροφορική, code 15); Greek Panhellenic Examinations, Computer Science (Πληροφορική, General Lyceum); European Junior Olympiad in Informatics (EJOI); InfO(1) Cup (Romania).",
    "url": "https://antikythera.eisatopon.gr/",
    "keywords": [
     "informatics",
@@ -626,6 +627,7 @@ dialog p { color: var(--muted); font-size: .92rem; }
     "ICPC East Central North America Regional Contest (ECNA)",
     "ICPC Southwestern Europe Regional Contest (SWERC)",
     "ICPC Central Europe Regional Contest (CERC)",
+    "ICPC Europe Championship (EUC)",
     "CTU Open Contest (Prague)",
     "Cyprus Pancyprian Examinations, Computer Science (Πληροφορική, code 15)",
     "Greek Panhellenic Examinations, Computer Science (Πληροφορική, General Lyceum)",
@@ -689,6 +691,7 @@ dialog p { color: var(--muted); font-size: .92rem; }
     "https://contest.felk.cvut.cz",
     "https://cerc.tcs.uj.edu.pl",
     "https://cerc.fri.uni-lj.si",
+    "https://euc.icpc.global",
     "https://panexams.moec.gov.cy/el/themata-lyseis",
     "https://eoe.minedu.gov.gr/el/home/arxeio-thematon",
     "https://ejoi.eu/Problems",
@@ -932,10 +935,10 @@ const BASE = './';
 // Figures are linked inside the statements with their published raw URL; a local copy shows its own images/.
 const RAW = 'https://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/';
 // Bump on every data change so browsers never mix old and new files.
-const DATA_VERSION = '20261208-cerc-1';
+const DATA_VERSION = '20261210-euc-1';
 const FIRST = 1989, LAST = 2027;
 const REGIONS = [['europe', 'Europe'], ['asia', 'Asia'], ['americas', 'Americas'], ['africa', 'Africa'], ['oceania', 'Oceania'], ['world', 'World'], ['other', 'Other']];
-const REGION_OF = { ioi: 'world', egoi: 'world', boi: 'europe', ceoi: 'europe', apio: 'asia', coci: 'europe', hio: 'europe', joi: 'asia', sgnoi: 'asia', noiph: 'asia', nzic: 'oceania', inoi: 'asia', bio: 'europe', poi: 'europe', joisc: 'asia', joiopen: 'asia', usaco: 'americas', ccc: 'americas', cco: 'americas', ejoi: 'world', info1cup: 'world', neerc: 'europe', icpcwf: 'world', izho: 'world', nwerc: 'europe', bapc: 'europe', dapc: 'europe', ncpc: 'europe', gcpc: 'europe', pacnw: 'americas', ecna: 'americas', swerc: 'europe', cerc: 'europe', ctuopen: 'europe', cypan: 'europe', grpan: 'europe' };
+const REGION_OF = { ioi: 'world', egoi: 'world', boi: 'europe', ceoi: 'europe', apio: 'asia', coci: 'europe', hio: 'europe', joi: 'asia', sgnoi: 'asia', noiph: 'asia', nzic: 'oceania', inoi: 'asia', bio: 'europe', poi: 'europe', joisc: 'asia', joiopen: 'asia', usaco: 'americas', ccc: 'americas', cco: 'americas', ejoi: 'world', info1cup: 'world', neerc: 'europe', icpcwf: 'world', izho: 'world', nwerc: 'europe', bapc: 'europe', dapc: 'europe', ncpc: 'europe', gcpc: 'europe', pacnw: 'americas', ecna: 'americas', swerc: 'europe', cerc: 'europe', euc: 'europe', ctuopen: 'europe', cypan: 'europe', grpan: 'europe' };
 const regionOf = key => REGION_OF[key] || 'other';
 const PAGE = 20;
 const STORAGE_KEY = 'eisatopon-informatics:set:v1';  // same origin as the other banks: keep the keys apart
@@ -972,6 +975,7 @@ const COUNTRIES = [
     { key: 'ecna', name: 'ICPC East Central NA', flag: '🎓', file: 'ECNA-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC East Central North America Regional Contest (the year is the season start, e.g. 2020 = 2020/21)' },
     { key: 'swerc', name: 'ICPC SWERC', flag: '🎓', file: 'SWERC-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC Southwestern Europe Regional Contest (the year is the season start, e.g. 2021 = 2021/22); statements © the SWERC juries, licensed CC BY-SA where stated' },
     { key: 'cerc', name: 'ICPC CERC', flag: '🎓', file: 'CERC-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC Central Europe Regional Contest' },
+    { key: 'euc', name: 'ICPC EUC', flag: '🎓', file: 'EUC-problems.json', kind: 'years', scope: 'undergraduate', full: 'ICPC Europe Championship (EUC)' },
     { key: 'ctuopen', name: 'CTU Open', flag: '🎓', file: 'CTUOPEN-problems.json', kind: 'years', scope: 'undergraduate', full: 'CTU Open Contest, Czech Technical University in Prague' },
     { key: 'cypan', name: 'Cyprus – Pancyprian Exams', flag: '🇨🇾', file: 'CYPAN-problems.json', kind: 'years', scope: 'entrance', full: 'Cyprus Pancyprian university-entrance examinations, Computer Science (Πληροφορική, code 15); Greek original with an English translation (EN / ΕΛ)' },
     { key: 'grpan', name: 'Greece – Panhellenic Exams', flag: '🇬🇷', file: 'GRPAN-problems.json', kind: 'years', scope: 'entrance', full: 'Greek Panhellenic university-entrance examinations, Computer Science (Πληροφορική, General Lyceum), June and September papers; Greek original with an English translation (EN / ΕΛ)' },
@@ -1996,6 +2000,7 @@ const ORGANISERS = {
     ecna: ['the ICPC East Central North America Region', 'ICPC East Central North America Region'],
     swerc: ['the SWERC jury (ICPC Southwestern Europe)', 'SWERC jury', 'licensed CC BY-SA 4.0 where stated'],
     cerc: ['the CERC organisers (ICPC Central Europe)', 'CERC organisers'],
+    euc: ['the EUC jury (ICPC Europe Championship)', 'EUC jury'],
     ctuopen: ['the Czech Technical University in Prague (CTU Open Contest)', 'CTU in Prague'],
     cypan: ['the Examinations Service of the Cyprus Ministry of Education', 'the Cyprus Ministry of Education (Examinations Service)'],
     grpan: ['the Hellenic Ministry of Education and the National Examinations Organisation', 'the Hellenic Ministry of Education (National Examinations Organisation)']
