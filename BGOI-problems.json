@@ -1,0 +1,899 @@
+{
+ "competition": "Bulgarian National Olympiad in Informatics (NOI)",
+ "years": [
+  {
+   "year": 1985,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Digits at Lattice Points",
+     "task_type": "batch",
+     "problem": "Let $n$ be a positive integer such that $3 < n < 9$. Let $T$ be the set of all points with positive integer coordinates $(x,y)$ in the plane for which the inequality $x+y < n$ holds. Every point $(x,y)$ of $T$ is associated with the last digit of $|p \\cdot x^2+q \\cdot y^2+p|$, where $p$ and $q$ are integers. Two points of $T$ are called neighbouring, if they lie on the coordinate axes or on lines parallel to them, and there are no other points of $T$ between them.\n\nWrite a programme that\n\n• a) inputs values of variables $n$, $p$ and $q$;\n• b) prints out nicely the coordinates of points belonging to $T$ and their associated digits, according to the above defined correspondence.\n• c) finds and prints out the arithmetic mean of all $n$-digit decimal numbers $a_0a_1a_2\\ldots a_{n-1}$, that have digits $a_0, a_1, \\ldots, a_{n-1}$ satisfying the following conditions:\n◦ every digit $a_i$ is associated with a point of $T$ according to the above given definition;\n◦ for any two digits $a_i$ and $a_{i+1}$, $i = 0, 1, 2, \\ldots, n-2$, their corresponding points $t_i$ and $t_{i+1}$ are neighbouring;\n◦ $a_0$ is associated with $(0,0)$;\n◦ $a_{n-1}$ is associated with point $(x,y)$, such that $x+y=n-1$.\n• d) for an input value of $n$, your programme computes and prints out the number of points belonging to $T$ and the number of all the $n$-digit numbers, defined in c)."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "A Continued Fraction",
+     "task_type": "batch",
+     "problem": "Write a programme, that on given values of integer variable $n$ and real variable $x$, computes the value of:\n\n$$A = \\cfrac{x}{1 + \\cfrac{x}{2 + \\cfrac{x}{3 + \\cfrac{\\ddots}{(n-1) + \\cfrac{x}{n + x}}}}}$$"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Tracing a Programme",
+     "task_type": "written",
+     "problem": "Determine the value of N which will be printed after running the following programme:\n\n**(FORTRAN)**\n\n```text\n    N=0\n    X=-999\n10  X=X+1\n    IF(X-4)**2.GE.49)N=N+1\n    IF(X.LT.999)GO TO 10\n    WRITE(3,20)N\n20  FORMAT(I6)\n    STOP\n    END\n```\n\n**(BASIC)**\n\n```text\n 1 N=0\n 5 X=-999\n10 X=X+1\n15 IF(X-1)^2>=49 THEN N=N+1\n20 IF X<999 THEN GO TO 10\n25 PRINT N\n30 END\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Sum of Products of Pairs",
+     "task_type": "batch",
+     "problem": "Given numbers $a_1, a_2, \\ldots, a_{2n}$, $n>=1$, satisfying inequalities: $0 < a_1 < a_2 < a_3 < \\ldots < a_{2n-1} < a_{2n}$. Write a programme, that computes the least possible sum of $n$ products of pairs $a_i a_j$ ($i<>j$), being participating exactly once all of the $2n$ numbers.\n\nExample: One possible sum is $a_1a_2 + a_3a_4 + a_5a_6 + \\ldots + a_{2n-1}a_{2n}$."
+    },
+    {
+     "day": 2,
+     "number": 4,
+     "paper_label": "Final, Day 2",
+     "title": "Finding the Input",
+     "task_type": "written",
+     "problem": "Running the below given programme we get a sequence of numbers: 4, 9, 18. Which were the input data?\n\n**(FORTRAN)**\n\n```text\n    INTEGER X(3), A(3), S\n    DO 10 I=1,3\n    X(I)=I-1\n10  READ(1,20)A(I)\n20  FORMAT(I5)\n    DO 40 N=1,3\n    S=0\n    DO 30 I=1,3\n30  S=S*X(N)+A(I)\n40  WRITE(3,50)S\n50  FORMAT(I5)\n    STOP\n    END\n```\n\n**(BASIC)**\n\n```text\n 5 DIM X%(2), A%(2)\n10 FOR I=0 TO 2\n15 X%(I)=I\n20 INPUT A%(I)\n25 NEXT I\n30 FOR N=0 TO 2\n35 S%=0\n40 FOR I=0 TO 2\n45 S%=S%*X%(N)+A%(I)\n50 NEXT I\n55 PRINT S%\n60 NEXT N\n65 END\n```"
+    },
+    {
+     "day": 2,
+     "number": 5,
+     "paper_label": "Final, Day 2",
+     "title": "Bitwise Addition",
+     "task_type": "written",
+     "problem": "Consider the table for bitwise addition XOR (exclusive OR):\n\n```text\nXOR |  0  1\n-----------\n0   |  0  1\n1   |  1  0\n```\n\nAn example:\n\n```text\n    10010101\nXOR\n    11001011\n    --------\n    01011110\n```\n\nLet variables $A$ and $B$ have values 10011011 and 11001101, respectively. Using only operation \"=\" (assignment) and XOR, exchange the values of $A$ and $B$ without applying any other auxiliary variables."
+    },
+    {
+     "day": 2,
+     "number": 6,
+     "paper_label": "Final, Day 2",
+     "title": "Find Some Errors",
+     "task_type": "written",
+     "problem": "\"Find some errors\" in the programme:\n\n**(FORTRAN)**\n\n```text\n    READ(1,5)X,Y,Z\n5   FORMAT(3F5.2)\n    IF(X-Z)30,60,10\n10  IF(X-Z)30,60,20\n20  AMX=X\n30  IF(Y-Z)50,60,40\n40  AMX=Y\n50  AMX=Z\n60  WRITE(3,70) AXM\n70  FORMAT(F6.2)\n    STOP\n    END\n```\n\n**(BASIC)**\n\n```text\n 5 INPUT X,Y,Z\n10 IF X<Y GO TO 35\n15 IF X=Y GO TO 55\n20 IF X<Z GO TO 35\n25 IF X=Z GO TO 55\n30 AMX=X\n35 IF Y<Z GO TO 50\n40 IF Y=Z GO TO 55\n45 AMX=Y\n50 AMX=Z\n55 PRINT AMX\n60 END\n```"
+    }
+   ]
+  },
+  {
+   "year": 1986,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Values of a Polynomial",
+     "task_type": "batch",
+     "problem": "Let us consider a function $P_n(x,y)$ of two integer variables $x$ and $y$, defined by the following expression:\n\n```text\nP_n(x,y) = a_0 + a_1 x + a_2 y + a_3 y^2 + a_4 xy + a_5 y^2\n         + a_6 x^3 + a_7 x^2 y + a_8 x y^2 + a_9 y^3 + ...\n         + a_m x^n + a_(m+1) x^(n+1) y + a_(m+2) x^(n-2) y^2 + ...\n         + a_(k-1) x y^(n-1) + a_k y^n,\n```\n\nwhere $a_0, a_1, a_2, \\ldots, a_k$ are integers, $n >= 1$.\n\n## Problem 1\n\nWrite a program, that\n\n• a) inputs a value of $n$ and coefficients $a_0, a_1, a_2, \\ldots, a_k$, which are necessary to define the function $P_n(x,y)$;\n• b) inputs values of $X$ and $Y$; calls the subroutine described in problem 2 in order to compute the value of $P_n(x,y)$ at $x=X$ and $y=Y$, and outputs the obtained result;\n• c) calls the subroutines described in problems 3 and 4, and outputs the results found there.\n\n## Problem 2\n\nWrite a program, that computes the value of $P_n(x,y)$ using the minimal number of additions and multiplications.\n\n## Problem 3\n\nWrite a program, that computes the elements $b_i$ of an array $B$, $i=0,1,2,\\ldots,I$, where $b_i$ is the smallest number from among the numbers $P_n(i,0), P_n(i,1), \\ldots, P_n(i,Y)$. The numbers $I$ and $Y$ should be entered into your program before calling the subroutine.\n\n## Problem 4\n\nWrite a program, that finds out all the samples $\\{b_{i_1}, b_{i_2}, \\ldots, b_{i_p}: i_1 < i_2 < \\ldots < i_p, 1 <= p <= I\\}$ from among the elements of $B$ (defined in problem 3), so that the relation $b_{i_1} + b_{i_2} + \\ldots + b_{i_p} = M$ holds. The number $M$ should be entered into your program before calling the subroutine."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Ordering by Weight",
+     "task_type": "batch",
+     "problem": "Given are $n$ objects, $a_1, a_2, \\ldots, a_n$, $(3 <= n <= 20)$. No any two of them have the same weight. We use the notation $(i,j)$ to indicate that the object $a_i$ is lighter than $a_j$ $(i <> j, 1 <= i <= n, 1 <= j <= n)$. For example, at $n=6$, the pairs $\\{(5,1), (5,3), (1,4), (4,6)\\}$ mean that $a_5$ is lighter than $a_1$ and $a_3$, $a_1$ is ligther than $a_4$ and $a_4$ is lighter than $a_6$.\n\nAfter weighing, several relations of the above type are recordered.\n\n## Problem 1\n\nWrite a program, that inputs the number n of the objects and the recordered relations, calls subsequently subroutines for solving problems 2, 3 and 4, and outputs the obtained results.\n\n## Problem 2\n\nFind out how to order the objects, so that any object will precede all the objects heavier than it. For the above given data, an example of ordering is (5, 1, 2, 4, 3, 6).\n\n## Problem 3\n\nFind out how many new weighings have to be made, so that all the objects could be arranged in an increasing order. The number of the additional measurements should be minimal.\n\n## Problem 4\n\nLet all the necessary additional weighings have been made. Input their values and perform full ordering of the objects in an increasing order."
+    }
+   ]
+  },
+  {
+   "year": 1987,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "First round",
+     "title": "The Visible Part of a Figure",
+     "task_type": "batch",
+     "problem": "## Problem 1\n\nWork out a program, that performs subsequently the following tasks:\n\n• a) Writing into the computer memory coordinates of $n$ points, $A_{1}, A_{2}, \\ldots, A_{n}$, $(n >= 1)$ given in the plane.\n• b) Rendering on the computer screen the visible part of a piecewise line $F$ composed of straight line segments subsequently connecting $A_{1}, A_{2}, \\ldots, A_{n}$. If some point $A_{i}$ is not within the domain of the computer screen, then line segments $A_{i-1}$$A_{i}$ and $A_{i}A_{i+1}$ should not be dispayed.\n• c) Execution of the subroutines described in items a) and b).\n\n## Problem 2\n\nLet us consider a rectangle $P$ with sides parallel to the coordinate axes. The rectangle $P$ is specifyed by coordinates of its vertices.\n\n• a) Find out whether the figure $F$ (from the problem 1) can be completely placed within the rectangle $P$ after applying appropriate moves described in problem 3.\n• b) Find out whether there exists at least one set of 4 subsequent points, $A_{i}$, $A_{i+1}$, $A_{i+2}$, $A_{i+3}$, $(i=1, 2, 3, \\ldots, n)$ from among the above given points, which are vertices of a right trapezoid (i.e. four-sided figure having two sides parallel and a right angle).\n\n## Problem 3\n\nRealize by a subroutine the moves of the figure $F$, which transfer it toward any one of the four main directions: upwards, downwards, leftwards and rightwards. Each move must be started by pressing a designated key on the computer keyboard. Have in mind, that during the process of movement, some parts of $F$ may become invisible, whereas some other parts may come into the field of vision."
+    }
+   ]
+  },
+  {
+   "year": 1988,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Selection round",
+     "title": "Red and Blue Points",
+     "task_type": "batch",
+     "problem": "A given square ABCD has sides parallel to the coordinate axes. The length of each side is 10 units. The vertices of the square have integer coordinates. A group of 5 points with integer coordinates within the square is colored in red, whereas another group of 5 points with integer coordinates within the square is colored in blue. The group of red points is connected, i.e. for any red point, there exists a neighbouring red point. Two points with integer coordinates are called neighbouring, if their coordinates differ by absolute value 1 only along either Ox or Oy axes, while the other coordinates of these two points are the same. It is given, that the group of blue points is connected too. Both groups can be moved by applying translation and rotation.\n\n## Problem 1\n\nWrite a subroutine that inputs the coordinates of the square ABCD and the coordinates for the red and blue points, doing a check of the inputted data.\n\n## Problem 2\n\nWrite a subroutine, that creates a sequence of commands, each one belonging to the following types:\n\n```text\nT(a, b): C\nR(c, d).f: C\nEND\n```\n\nwhere\n\n• T is translation;\n• (a, b) are coordinates of the translation vector;\n• C is group's color, red or blue;\n• R is rotation;\n• (c, d) are coordinates of the rotation centre;\n• f is angle of the turn, which can be equal only to 90, 180 or 270 degrees;\n• END is the end of the list of commands.\n\nThe sequence should contain such necessary moves, so that the red points following these moves will become fully coincidental with the blue ones when all the commands are executed. In case of impossibility, your program must report an appropriate message. Each of the commands T or R is applicable to the whole group of points.\n\n## Problem 3\n\nWrite a subroutine, that executes the sequence of command created in Problem 2 and renders the action of each command on the computer screen.\n\n## Problem 4\n\nWrite a subroutine, that removes a minimal number of red points, so that the rest of them can be placed over the blue ones."
+    }
+   ]
+  },
+  {
+   "year": 1989,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Selection round, Day 1",
+     "title": "A Binary Tree of Strings",
+     "task_type": "batch",
+     "problem": "Let us consider a binary tree. Each leaf of this tree contains a character string. Any such string has at most 8 characters. Among these characters, the signs \"+\", \"-\", \"(\" and \")\" are not present. The non-terminal nodes of the tree contain only a \"+\" or \"-\" sign. Each of them has two descenders: left-hand and right-hand subtrees. We will use the following operations: Having a \"+\" sign in a node, we can link together the strings belonging to the left-hand and to the right-hand subtrees, whereas having a \"-\" sign, we can do the same, but in a reverse order: first, we put the string from the right-hand side and afterward, we link it to the left-hand string.\n\nWrite a program for solving the following problems:\n\n## Problem 1\n\nCompute an expression represented linearly by means of the operations \"+\" and \"-\", brackets \"(\" and \")\" and containing also other characters. This expression will be entered by the keyboard during the run time of your program.\n\n**An example:** Taking as input `((A+B)-C)+((D-E)+F)`, your program should output `CABEDF`.\n\n## Problem 2\n\nCreate and describe a method for representing character strings as a binary tree.\n\n## Problem 3\n\nGiven a character string, build the corresponding binary tree using the method from Problem 2.\n\n## Problem 4\n\nGiven a binary tree that represents a character string, compute this string."
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Selection round, Day 1",
+     "title": "A System of Processors",
+     "task_type": "batch",
+     "problem": "Let us consider a computing system, that has many identical processors. All the processors use a common memory for saving numerical values of the variables A, B, ..., Z. The system works in a stepwise manner. At each step, every processor executes either an empty command or an assignment command. An assignment command has the following description:\n\n`<variable> = <arithmetic expression>`\n\nwhere the arithmetic expression does not contain brackets and consists of up to 2 variables and arithmetic operations. After computing the result, every processor assigns it to the left hand side variable and all the processors go over to the next commands. It is not allowed for two or more processors to execute simultaneousely commands with the same variable at the left hand side.\n\nLet us denote the empty command by &. Executing this command, the processor idles during the current step. An aggregate of $n$ sequences, each containing $l$ commands, is called $n$-program, if there is at least one assignment command at each step. An $n$-program is designed to be executed simultaneousely by the first $n$ processors for $l$ steps. We say that $n$-program $P$ is equivalent to $n$-program $Q$, if and only if both the programs starting with the same initial values of the variables A, B, ..., Z will produce the same final values for these variables.\n\nWrite a program for solving the following problems:\n\n## Problem 1\n\nInput a positive integer $k$, $(k<25)$ and an 1-program containing $k$ assignment commands;\n\n## Problem 2\n\nVerify the correctness of the inputted commands;\n\n## Problem 3\n\nTransform the inputted 1-program to an equivalent of it $n$-program with the minimal length (posiibly adding some appropriate empty commands) and display the obtained result;\n\n## Problem 4\n\nWithout lengthening the obtained $n$-program from the previous problem, transform it to an equivalent $m$-program with the minimal value of $m$ and display the result.\n\n## Example\n\nAn input 1-program:\n\n```text\nA=B+C\nA=A-E\nB=C+D\nD=D-E\nE=A*B\nD=A*D\n```\n\nA 3-program, that can be a possible solution for the problem 3.\n\n```text\nA=B+C       B=C+D       D=D-E\nA=A-E       &           &\nE=A*B       D=A*D       &\n```\n\nA 2-program, that can be a possible solution for the problem 4.\n\n```text\nA=B+C       B=C+D\nA=A-E       D=D-E\nE=A*B       D=A*D\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Selection round, Day 2",
+     "title": "Rectangles",
+     "task_type": "batch",
+     "problem": "Given are $N$ rectangles $(N > 1)$, that satisfy the following conditions:\n\n• a) Each of them has sides parallel to the coordinate axes. Each rectangle is specified by two of its vertices, which are the end points of one of its diagonals.\n• b) Each rectangle has common internal points to at least one another rectangle. There are no common vertices, sides, or parts of sides, belonging to two or more rectangles.\n\nWrite a program for solving the following problems:\n\n## Problem 1\n\nBy means of a sequence of points, specify a closed piecewise straight line, that embraces a figure containing the union of all the given rectangles.\n\n## Example\n\n```text\nA2---------B2\n|          |\n|          |X1\n|    A1------------------------B1\n|    |     |                   |X1\n|    |     |          A4---------------------------------B4\n|    |     |          |        |                         |\n|    D1------------------------C1                        |\n|          |P         |Q                                 |\n|          |S         |R                                 |\n| A3------------------------------------B3               |\n| |        |        X3|                 |                |\n| |        |          D4---------------------------------C4\n| |        |                            |\n| D3------------------------------------C3\n|          |X4\n|          |\nD2---------C2\n```\n\nThe union of the rectangles $A_i B_i C_i D_i$ $(i = 1, 2, 3, 4)$ is the figure $F = A_2\\ B_2\\ X_1\\ B_1\\ X_2\\ B_4\\ C_4\\ D_4\\ X_3\\ X_4\\ C_2\\ D_2$.\n\nThe figure F contains only one hole: PQRS.\n\n## Problem 2\n\nFind out whether the figure F contains holes, i.e. closed domains within its boundaries, that are not belonging to it.\n\n## Problem 3\n\nDecompose the figure F into the minimal number of non-intersecting rectangles, every two of them having at most a common side, or parts of sides, so that the union of all these rectangles would be coincide with the figure F.\n\n## Problem 4\n\nCompute the perimeter and the area of the figure F.\n\n**Remark:** Solving problems 3 and 4, suppose the figure F has no holes."
+    }
+   ]
+  },
+  {
+   "year": 1991,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final round",
+     "title": "The Chess King",
+     "task_type": "batch",
+     "problem": "A standard chess-board has 8 columns denoted by letters from A through H and 8 rows denoted by digits from 1 through 8. The following problems concern the chess king.\n\n## Problem 1\n\nProgram the following commands for moving the king:\n\n• `FORWARD n` -- to move repeatedly the king through $n$ squares forward.\n• `TORIGHT n` -- to move repeatedly the king through $n$ squares to the right hand direction.\n• `BACKWARD n` -- to move repeatedly the king through $n$ squares backward.\n• `TOLEFT n` -- to move repeatedly the king through $n$ squares to the left hand direction.\n• `REACH <position>` -- to place the king on `<position>` according to the rules of the chess game, i.e. at the next square in any direction. The `<position>` is specified as usual by a combination of one letter and one digit, e.g. A5, C7, etc..\n\n## Problem 2\n\nGiven an initial position of the king and a program for moving in the following form\n\n```text\nBEGIN\nCOMMAND_1;\nCOMMAND_2:\n........\nCOMMAND_N;\nEND\n```\n\nwhere the commands are described in the previous problem, you should output the sequence of moves, that the king will make.\n\n## Example\n\nGiven initial position A1 and the following program\n\n```text\nBEGIN\nFORWARD 2;\nTORIGHT 3;\nREACH E4;\nEND\n```\n\nthe sequence of moves can be look like the following one:\n\n`A1 A2 A3 B3 C3 D3 E3 E4.`\n\n## Problem 3\n\nLet us divide commands FORWARD, TORIGHT, BACKWARD and TOLEFT into two groups. The first one consists of FORWARD and BACKWARD, whereas the second one consists of TORIGH and TOLEFT. Let us consider a program, that contains only commands FORWARD, TORIGHT, BACKWARD and TOLEFT. An allowed substitution is to replace two adjacent commands belonging to different groups by one REACH command. After making such a substitution, the total number of commands will decrease by 1.\n\nWrite a program, that transforms a given program by making substitutions of the above type, so that the king will do the minimal number of moves."
+    }
+   ]
+  },
+  {
+   "year": 1992,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Selection round, Day 1",
+     "title": "Boolean Expressions",
+     "task_type": "batch",
+     "problem": "The following definition is taken for *Boolean expression*:\n\n```text\n(1) <BoolExpr>  ::= <Term>|<BoolExpr>+<Term>\n    <Term>      ::= <Factor>|<Term>*<Factor>\n    <Factor>    ::= <BoolCons>|<BoolVar>|!<Factor>|(<BoolExpr>)\n    <BoolConst> ::= 0|1\n    <BoolVar>   ::= x|y|z\n```\n\nThe conjunction, disjunction and negation operations are denoted by signs \"+\", \"*\" and \"!\", respectively. The following rules are supposed to be satisfied:\n\n```text\n(2a) A*(B+C)=A*B+A*C\n(2b) (A)=A\n(2c) P+0=P\n(2d) P+!P=1\n(2e) P*!P=0.\n```\n\nIn the above formulas, A, B and C are Boolean variables and P is any Boolean expression.\n\n## Problem 1\n\nInput character string Expr and output a message dispaying, whether this string is a Boolean expression according to the above definition (1).\n\n## Problem 2\n\nUse string Expr from the previous problem. If this string is a Boollean expression, input by the keyboard all necessary values for its variables, then compute it and output the result.\n\n## Problem 3\n\nExecute on Expr a sequence of transformations, each based on some of rules 2a, 2b, 2c, 2d or 2e, as many times as possible. At each step, your program should display the obtained expression and the rule, that has been applied to.\n\n## Problem 4\n\nReduce Expr to a disjunction of conjunctions. Each conjunction must contain only variables or their negations."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Selection round, Day 2",
+     "title": "The Conveyer",
+     "task_type": "batch",
+     "problem": "Endless white flat strip of a conveyer transports dark flat machine parts. The parts are of different shapes and sizes. The conveyer moves in a stepwise manner. At each step, an optical device scans all the 10 adjacent positions crosswise of the conveyer strip. As a result, a 10 bit binary vector is obtained representing an image of the strip with the mashine parts. Each white point is encoded by 0, whereas each black one by 1. The mashine parts are placed on the strip without touching each other. They can occupy arbitrary locations, but two identical parts are appeared always in the same orientation. A particular type of a mashine part differs from another type by 3 parameters L, W and S:\n\n• L is a visible length of the part in the lengthwise direction, L < 21;\n• W is a visible width of the part in the crosswise direction, W < 11;\n• S is a visible area, S < 101.\n\nTwo machine parts are considered to be of the same type, if their parameters L, W and S are respectively equal. A unit measure for length is the scanning step. This unit is the same in both lengthwise and crosswise directions. A unit measure for area is the area of one scanned possition.\n\n## Example\n\n```text\n-----------------0-xxxxxxxxxxxxxxxxxxxxx----------------\n---------xxx-----0-x--xxxx------------------------------\n-------xxxxxx----0-xxxxxxx------xxxxxxxxxx--xxxxxxxxxx--\n---------x--xx---0-xxxxxxx------xxxxxxxxxx-----------x--\n---------xxxxx---0---------------------xxxxx---------x--\n-----------------0------xxxxxxxxxx------xxxxx--------x--\n-----------------0------xxxxxxxxxx-------xxxxx-------x--\n-----------------0------xx-----xxx--------xxxxx------x--\n-----------------0------xxxx--xxxx---------xxxxx-----x--\n-----------------0------xxxxxxxxxx-------------------x--\n             scanning      <- direction of movement\n               line\n```\n\nWrite a program, that solves the following problems:\n\n## Problem 1\n\nSimulate actions of the optical scanning device at each step of the conveyer movement. Use TEST.TXT as an input file. This file contains 10 character rows with \"-\" and \"x\" signs, like those given at the above example. Display on the computer screen each newly inputted row.\n\n## Problem 2\n\nAt each step of the conveyer movement, update the current values of the parameters L, W and S for each mashine part passing under the scanning line and ouput these values on the computer screen.\n\n## Problem 3\n\nAt each step of the conveyer movement, output the count of parts by types distinguished up to the current step.\n\n## Problem 4\n\nDetermine how many parts passed under the scanning line have internal cuts."
+    }
+   ]
+  },
+  {
+   "year": 1993,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Selection round, Day 1",
+     "title": "Speedways",
+     "task_type": "batch",
+     "problem": "CmsD company produces various kinds of construction toys. Using a new set, children can build racing speedways for Legocars. The speedways are closed loops with no self-crossing. They are built by connecting two type of elements:\n\n• \"A\" type elements in a form of a straight line segment by a unit length;\n• \"B\" type elements in a form of an arc, which is a quarter part of a circle by a unit radius.\n\nIt is permitted to join together two \"A\" elements, or one \"A\" with one \"B\" element. It is not permitted to join together two \"B\" elements. Using \"B\" elements, we can build left or right turns of +90 or -90 degrees.\n\nThe following problems are proposed:\n\n## Problem 1\n\nGiven $p$ \"A\" type elements and $q$ \"B\" type elements, built (if possible) $n$ speedways, using the maximal number of \"B\" elements and no more than $p$ \"A\" elements.\n\n## Problem 2\n\nSave into a text file the results obtained in the previous problem. Render on the computer screen the first $k$ speedways you have built.\n\n## Problem 3\n\nWithin a plain rectangle with sides $i$ and $j$, build a speedway as long as possible. Your program should output the speedway, its length and the area of the domain surrounded by the speedway.\n\n**Remark**: The values of $p$, $q$, $n$, $k$, $i$ and $j$, which are integers, are entered by the keyboard.\n\n**Tests:**\n\n```text\n          p    q    n    k    i    j\nTest 1    3    4    2    2    6    6\nTest 2    5    5    2    2    7    8\nTest 3   12    6    6    6    7    8\nTest 4   10    9    6    6    7   11\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Selection round, Day 2",
+     "title": "Strictly Binary Trees",
+     "task_type": "batch",
+     "problem": "A binary tree is called strictly binary (SBT) if each its node has 0 or 2 descenders. Let us consider a SBT having N (N <= 10) leaves (i.e. nodes without descenders), so that each leaf is defined by a path from the root to the leaf itself. Every such path is encoded as a binary string. The sign 0 means a left descender, whereas the sign 1 means a right one. An example is given below.\n\n```text\n        A             ABD -> 00\n      /   \\           ABEH -> 010\n     B     C          ABEI -> 011\n    / \\   / \\         ACF -> 10\n   D   E F   G        ACG -> 11\n      / \\\n     H   I\n```\n\nIn the next problems we suppose that each leaf has an assigned positive integer to itself.\n\n## Problem 1\n\n• a) Input the data for a given SBT from a text file. Data for each leaf are placed on a separate row of the file and are of the form: *Path Delimiter Number*, where\n\n*Path* is a binary string, specifying a path to the leaf.\n\n*Delimiter* stands for one or more spaces.\n\n*Number* is a positive integer, which was assigned to the leaf.\n\n• b) Render in an appropriate way on the computer screen the tree you have inputted.\n\n## Problem 2\n\nAfter entering a positive interger V by the keybord, create all algebraic expressions having this value V, so that the corresponding binary tree of any such expression is the same as the inputted SBT. Assume the only allowed operations in the expressions are addition, multiplication and integer division.\n\n## Problem 3\n\nCreate all algebraic expressions having the smallest possible value greater than zero, so that the corresponding binary tree of any such expression is the same as the inputted SBT. Assume the only allowed operations in the expressions are the same as in the previous problem.\n\n**Test examples:**\n\n```text\nTest 1:\n   0 1\n   1 3\n   V = 0, V_min = 3.\nAnswers:\n   EXPR = 1/3           ?\n   EXPR_min = 1*3      / \\\n                      1   3\nTest 2:\n   1 10\n   100 6\n   101 4\n   11 10\n   V = 0, V_min = 1.\nAnswers:\n   EXPR = 10+((6/4)/10)            ?\n   EXPR = 10*((6+4)/10)           / \\\n   EXPR = 10/((6+4)/10)         10   ?\n   EXPR_min = 10/((6/4)*10)         / \\\n                                   ?   10\n                                  / \\\n                                 6   4\nTest 3:\n   000 3\n   001 1\n   01  2\n   1   1000\n   V = 5000, V_min = 1000.\nAnswers:\n   EXPR = ((3*1)+2)*1000               ?\n   EXPR = ((3/1)+2)*1000              / \\\n   EXPR_min = ((3*1)/2)*1000         ?   1000\n   EXPR_min = ((3/1)/2)*1000        / \\\n                                   ?   2\n                                  / \\\n                                 3   1\nTest 4:\n   000 0\n   001 0\n   010 0                    ?\n   011 0                /       \\\n   100 0              ?           ?\n   100 0            /   \\       /   \\\n   101 0           ?     ?     ?     ?\n   110 0          / \\   / \\   / \\   / \\\n   111 0         0   0 0   0 0   0 0   0\n   V = 1.\n\nAnswers:\n   No solution.\n```"
+    }
+   ]
+  },
+  {
+   "year": 1994,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Senior students",
+     "title": "Lattice Points",
+     "task_type": "batch",
+     "problem": "Let us consider a set $P$ containing points with integer coordinates $(x,y)$ for which $0 < x < a$, $0 < y < b$, for some integers $a$ and $b$. Write a program, that solves the following problems:\n\n**Problem 1**. Input the data from text file PTS.TXT containing the coordinates of the points of $P$. The file has the following structure:\n\n```text\nrow 1:              a b\nrow 2:              x_1 x_2\n...                 ...\nLast (k+1)-th row   x_k y_k\n```\n\nThe number of points is not known before reading the data from the file.\n\nYour program should render on the computer screen the points of $P$.\n\n**Problem 2**. Every point of $P$ should be colored in blue or red, so that the difference of numbers of blue and red points located on any straight line, which is parallel to one of the coordinate lines, should not be greater then 1. Your program should render on the computer screen no more than two coloring of points of $P$.\n\n**Problem 3**. Construct a rectangle, which satisfies simultaneousely the following two conditions:\n\n• a) Its vertices have integer coordinates and its sides are parallel to the coordinate lines;\n• b) The number of points of $P$, which are within the rectangle are equal to the number of points, which are outside the rectangle.\n\nRemark: The points located on the sides of the rectangle are neither inner, nor outer to the rectangle."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Junior students",
+     "title": "Strings of Two Characters",
+     "task_type": "batch",
+     "problem": "Let us consider a set $C_N$ of character strings with length of $N$ characters each $(N <= 20)$, satisfying the following properties:\n\n• a) every string contains no more than two different characters: A and B.\n• b) every string does not contain two adjacent characters A.\n\n## Example\n\nIf $N=4$, strings were ABBA, BABA, BBBB, but AABA, ABAA and AAAB are not belonging to $C_4$, because of not satisfying the condition b).\n\nWrite a program, that solves the following problems:\n\n**Problem 1**. For any integer $N$ compute the number of elements of set $C_N$ without generating the elements themselves. **Example**. If $N=20$, the number of elements of $C_N$ is 17711.\n\n**Problem 2**. Output some arbitrary $K$ different elements of $C_N$. The integer $K$ should be entered by the keyboard.\n\n**Problem 3**. Output the strings of $C_N\\ (1 <= N <= 10)$ which are symmetric relatively to its centre. **Example**. For N=4: ABBA, BBBB; For N=5: ABBBA, BABAB, ABABA, BBABB."
+    }
+   ]
+  },
+  {
+   "year": 1995,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "The Parliament of Nubia",
+     "task_type": "batch",
+     "problem": "In Nubia, the House of Parliament has a triangular form. On the first row there is one seat, on the second row there are two seats, on the third row there are three seats and so on, whereas on the last (N-th) row there are N seats. At the last elections in the country, K red and K blue Members of Parliament were elected, where K is the greatest integer not exceeding N(N+1)/6. The rest of the Members were orange. Since no two Members had been born in the same year, it was realized that the Members could be numbered according to their ages in an ascending order; the youngest have got number 1, whereas the eldest one have got the number N(N+1)/2.\n\nIn a text file INPUT.TXT on each row is written an integer N (3 < N <= 1995). This file contains the input data for solving the following problems:\n\n## Problem 1\n\nWrite a program, that for each inputted integer N from INPUT.TXT and for each integer M (1 <= M <= N) finds a seat for every Member of Parliament, so that on M-th row in the House there should be exactly M Members belonging to the same color.\n\nYour program must output subsequently into text files OUT1-i.TXT the numbers of rows containing Members with only blue, red and orange colors, where i is the positional number of each subsequent value of N in the input file INPUT.TXT. In the first row of every output file must be written intervals of numbers indicated from what through what rows the corresponding seats in the House are occupied by only blue, red or orange Members. The format of this first row is\n\n`BLUE:a-b/RED:c-d/ORANGE:e-f\\`\n\nIn the rest rows you can write no more than 50 numbers, separated by /.\n\n## Example\n\nIf the input file INPUT.TXT contains two values 4 and 7, your program must output two files with the following exemplary content:\n\n`OUT1-1.TXT`\n\n```text\nBLUE:2-2/RED:3-3/ORANGE:4-4\\\n1/2\n3\n4\n```\n\n`OUT1-2.TXT`\n\n```text\nBLUE:2-2/RED:3-3/ORANGE:4-5\\\n2/7\n4/5\n1/3/\n6\n```\n\n## Problem 2\n\nWrite a program, that outputs a file OUT2-i.TXT for each i-th occurrence of N in the input file. Every output file must have the following two rows:\n\n• a) First row must contain a list of Member's numbers $k$ for which the decimal value of $k^3k^4$ has every decimal digit exactly for once. The notation $k^3k^4$ means that the digits of 3-rd power of $k$ are glued immediately before to the digits of 4-th power of $k$.\n• b) Second row must contain a list of Member's numbers $k$ for which the 5-th power of the sum of the digits of $k$ is equal to the square of $k$.\n\nUse the sign / as a delimiter within the lists.\n\n## Problem 3\n\nWrite a program, that outputs a file OUT3-i.TXT for each i-th occurrence of N in the input file. Every output file must contain the greatest possible number of pairs of Member's numbers (p,q), p<q, so that for the set P of all such pairs, the following property holds: If (p,q) belongs to P and q<r, this implies that (q,r) does not belong to P, for any r.\n\nMake a visualization on the computer screen of the obtained sets P using a matrix with L rows and L columns, where L = N(N+1)/2."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Set Expressions",
+     "task_type": "batch",
+     "problem": "Text file SET-EXPR.TXT consists of rows, which total count is not known until the file will have been read completely. Each row contains a string. Allowed charactres are capital letters, small parenthesis \"(\" and \")\", and signs \"+\", \"*\" and \"\\\". Every string is interpreted as an expression defining a set by using one-letter names of some primitive sets and operations \"+\" for union, \"*\" for intersection and \"\\\" for set difference.\n\nText file SET-VAL.TXT contains all primitive sets. Each row of this file consists of set's name, sign \"=\" and a list of elements, separated by commas and embraced by \"{\" and \"}\".\n\n## Example\n\n`SET-EXPR.TXT`\n\n```text\n(A+B)*F\\B\n(F\\D)*A+B\nD*A\n```\n\n`SET-VAL.TXT`\n\n```text\nB={VW,ALFA,BMW}\nA={VW,RENAULT}\nF={8,TP,VW}\n```\n\n## Problem 1\n\nWrite a program, that outputs into text file SET-RES.TXT the values of the expressions taken from file SET-EXPR.TXT computed by using the data from SET-VAL.TXT. In case there are expressions which are not correctly given, your program should output into the correspondig row the message `ERROR IN EXPRESSION(i)`, where $i$ is positional number of the non-correct expression.\n\nRemark: The file SET-VAL.TXT contains definitions of all occured in the file SET-EXPR.TXT primitive sets in spite of an expression is correct or not.\n\n## Problem 2\n\nWrite a program, that inputs the sets from the file SET-RES.TXT and outputs them into text file CHAINES.TXT as several sequences, in each sequence the sets being ordered in an ascending order by inclusion. Your program must write every such sequence on a separate row in which the numbers of the sets must be separated by the sign \"<\".\n\n## Problem 3\n\nWrite a program, that finds the greatest by count sequence of sets taken from the file SET-RES.TXT, in which the sets are ordered in an ascending order by inclusion. Your program must write this sequence into text file BIGCHAIN.TXT with the numbers of the sets separated by the sign \"<\"."
+    }
+   ]
+  },
+  {
+   "year": 1996,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Choosing Problems",
+     "task_type": "batch",
+     "problem": "A competitor in the Olympiad in Informatics has made his estimation about how long time (in seconds) he needs to solve each one of the given problems. His goal is to choose several problems, so that he could get the maximal number of points not exceeding the total allowed time to work, that could not be greater than 4 hours.\n\nThe first row of the **input** file INPUT1.TXT contains a positive number for the total time to work. Each one of the next rows contains two integers, separated by a single space. Their meanings are the estimated time and the maximum of points given for the each subsequent problem. The number of rows in the file cannot exceed 1996.\n\n**Output** file OUTPUT1.TXT must contain an integer for the greatest possible total score of points."
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Covering a Square",
+     "task_type": "batch",
+     "problem": "Given are no more than 50 rectangles. Is it possible to cover some square using the rectangles by rotating and shifting them? It is not allowed to overlape rectangles as well to remain gaps on the square. Every rectangle must participate in the covering and no part of any rectangle should go out of the square.\n\nThe **input** file INPUT2.TXT contains several sets of test data. Each row of the file consists of two nonnegative integers meaning the length and the width of the subsequent rectangle. Every data set ends by a pair of zeros.\n\n**Output** file OUTPUT2.TXT must contain one number in each its row for every data set and its value must be equal to the length of the side of the square, if the covering is possible, and zero, otherwise."
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Remainders",
+     "task_type": "batch",
+     "problem": "Find the smallest positive integer such that after dividing it by a number of a given set of integers (the set cannot consist of more than 45 elements), it gives the corresponding nonegative remainder.\n\nEach row of the **input** file INPUT3.TXT contains a pair of nonnegative integers, the subsequent divisor and remainder.\n\n**Output file** OUTPUT3.TXT must contain the wanted smallest positive integer."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "The Plotting Device",
+     "task_type": "batch",
+     "problem": "Using a digitizing device, the coordinates of $N$ points $(3 <= N <= 100)$ are taken down. These points can form a convex polygon. Starting from the first point, the ploting device must draw the mentioned convex polygon moving the drawing pen clockwise. Which order of rendering must be applied to join up the points?\n\nThe **input** file INPUT4.TXT contains $N$ rows. The $i$-th row consists of two integers, separated by one space at least. These integers are the coordinates of $i$-th point.\n\n**Output file** OUTPUT4.TXT must have $N$ rows, each consisting of an integer meaning the subsequent number of the point drawn by the ploting device."
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Intersection of Polygons",
+     "task_type": "batch",
+     "problem": "Find the intersection of $N$ convex polygons $(1 <= N <= 50)$.\n\nThe **input** file INPUT5.TXT consists of one or more sets of data. Each row of the file contains a pair of nonnegative integers, separated by one space at least. These integers are coordinates of polygon's vertex. Every data set describes exactly one convex polygon with $M$ vertices $(1 <= M <= 50)$. The end of any data set is marked by pair -1 -1.\n\n**Output file** OUTPUT5.TXT must contain the coordinates of the vertices of the obtained intersection. The vertices must be placed subsequently in the clockwise order, starting from that one having the smallest first coordinate. If there are two or more such vertices, then at first position must be placed that having the smallest second coordinate. Each row of the output file must contain two floating point numbers, each having exactly two digits after the decimal point. These two numbers must be separated by one space exactly. If the intersection is empty then your program must output -1 -1."
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "The Lego Tower",
+     "task_type": "batch",
+     "problem": "At a competition in Legoland the competitor must build a tower of high $H\\ (1 <= H <= 2000)$ using $N\\ (1 <= N <= H$) legocubes, that he can put one of top of the other. Which sizes of legocubes the competitor should choose so that the total volume of the tower were minimal.\n\nThe **input** file INPUT6.TXT consists of two rows with integers $N$ and $H$, respectively.\n\n**Output file** OUTPUT6.TXT must consist of $N$ rows, each containing an integer showing the size (length of the edge) of the corresponding legocube."
+    }
+   ]
+  },
+  {
+   "year": 1997,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Executive Body",
+     "task_type": "batch",
+     "problem": "A company has $N\\ (1 <= N <= 100)$ members, denoted by $1, 2, \\ldots, N$. About some pairs $(i, j)$ of members we know, that the member $i$ is able to argue the member $j$ into accepting of any decision concerning company policy. In this case we say that the member $i$ dominates the member $j$. If $i$ dominates $j$, this does not necessarily imply that $j$ dominates $i$. But, if $i$ dominates $j$ and $j$ dominates $k$, we assume that $i$ dominates $k$. Write a program for choosing an executive body of the company, containing a minimal number of members, in such a way, that for any member $m$ of the company there exists at least one member of the executive body, which dominates $m$.\n\n**Input data** are read from a text file INP. At first position of the first row in this file an integer N is given. At first position in each next row a pair $(i,j)$ is given as two integers, divided by a space. The file ends by a row containing 0 0.\n\n**Output** must be written into a text file OUT and this file must contain one integer at the beginning of each row. At the first row, this integer must be equal to the minimal count of members in the executive body, whereas at the following rows, member's numbers must be consequently written in their ascending order.\n\n## Example\n\n### Sample Input 1\n\n```input\n7\n1 5\n1 7\n2 3\n2 6\n3 5\n4 5\n5 6\n7 1\n7 4\n0 0\n```\n\n### Sample Output 1\n\n```output\n2\n1\n2\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Module Programs",
+     "task_type": "batch",
+     "problem": "A programming language $X$ is an interpreting type language. The programs, written in it, have module structure with no more than 256 modules in one program. Each module has a size of no more than 1K bytes and each row is no longer than 255 bytes. The source of each module is a text file entitled by the name of the module. This name is a character string, containing no more than 8 arbitrary letters or digits. During the execution time, the interpreter loads the sources in a buffer and begins the execution starting from a module, referred as main. Any called module is loaded in the buffer immediately after the calling module. The module removes itself from the buffer as soon as it terminates its execution. A call of a module is invoked by a command\n\n`CALL <name of a module>`\n\nThis command is written in a single row in the source of a calling module. It is not allowed recursion calls, neither immediately (SUB1 calls SUB1), nor indirectly (SUB1 calls SUB2, SUB2 calls SUB3, ..., SUBn calls SUB1). Write a program for finding out the minimal length of the buffer, that is enough to ensure loading of all the modules, required for a correct execution of a given program.\n\nRemark: When a row of program's source is being loaded into the buffer, one more invisible character, besides the visible ones, is being inserted.\n\n**The input text file** INP contains the name of the main module.\n\n**The output** must be written into a text file OUT and must contain only one number: the length of the buffer in bytes, found by your program.\n\n**An example.** Assume the following files are located in the current directory, in which your program is running:\n\n```text\nA(24)      B(14)      C(27)      D(17)      E(35)      F(13)\n**         **         ****       ***        *******    *\nCALL B     ***        CALL E     **         ******     **\n***        CALL C     ***        CALL F     *******    **\nCALL F                CALL D     **         ****       ****\n**                    ***                   ******\n```\n\nThe lengths in bytes of the files are written in brackets. Nonessential parts are signed by *'s. When calling your program with an input file INP containing a string \"A\", your output should be 100."
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Sidewalk",
+     "task_type": "batch",
+     "problem": "Along a sidewalk there was planted a line of $N$ young trees $(1 <= N <= 1000)$, numbered by $1, 2, \\ldots, N$. After a year the forestry officer find the height of each tree different from the height of any other. The officer decides to cut off some trees, so that the rest of them would satisfy the condition: starting from the tree with the smallest number, tree's heights should increase up to a tree numbered by $i$, and then decrease down to the end of the line. In some cases, it might not exist a tree on the left hand side or on the right hand side of the $i$-th tree. The forestry officer tends to preserve as many trees as possible. When there are more than one possibilities, each including an equal number of trees to be cut off, the officer will choose such of them, that ensures the remaining trees to have the greatest total sum of their heights. Write a program, that outputs an optimal plan for cutting off.\n\n**Input data** are read from a text file INP. At the first position in the first row of the file it is written a positive integer $N$. In the beginning of each of the next $N$ rows it is written the height of each tree in the same order as their order in the line.\n\n**Output** must be written into a text file OUT and this file must contain only one row with two integers devided by a space; one integer for the number of remaining trees, another for the total sum of heights of these remaining trees.\n\n## Example\n\n### Sample Input 1\n\n```input\n9\n12\n15\n8\n13\n7\n18\n11\n14\n10\n```\n\n### Sample Output 1\n\n```output\n5 69\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Groupoid",
+     "task_type": "batch",
+     "problem": "A set of $N$ elements $(2 <= N <= 7)$ is called a groupoid if a binary operation * is defined which takes any two elements from the set as inputs and returns a single element belonging to the same set. We denote the elements of the groupoid by the first $N$ small letters of the alphabet. In general case the operation * is neither associative, nor commutative. Write a program, that determines if it is possible to put brackets in a given expression of elements from the groupoid, so that the computed result would be equal to a (the first element in the groupoid).\n\nFor an example, if the operation * in a groupoid of 3 elements is defined by\n\n```text\n* | a b c\n---------\na | b b a\nb | c b a\nc | a c c\n```\n\nthen the expression `b*b*a` can be presented as `(a*(b*a)) = a`, but also `((b*b)*a) = c`.\n\n## Input data\n\nThe number $N$ of the elements is written at the first row of the input file INPUT4.TXT. The next $N$ rows describe the binary operation by a table form. At the last row it is written an expression containing up to 100 characters without brackets.\n\n**Output** OUTPUT4.TXT must contain a possible distribution of brackets.\n\n## Example\n\n$$\\begin{array}{c|c} \\text{INPUT4.TXT} & \\text{OUTPUT4.TXT} \\\\ \\hline \\text{3 bba cba acc b*b*a} & \\text{(b*(b*a))} \\end{array}$$"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Strings",
+     "task_type": "batch",
+     "problem": "A string may contain only 3 type of characters: A, B and C. Write a program, that finds a string containing $N$ characters $(3 <= N <= 97)$, so that the string does not contain any two identical adjacent substrings.\n\n**Input data** File INPUT5.TXT containing one integer $N$.\n\n**Output** File OUTPUT5.TXT must contain only one row with the output string.\n\n## Example\n\n### Sample Input 1\n\n```input\n7\n```\n\n### Sample Output 1\n\n```output\nABACBAB\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Ordering",
+     "task_type": "batch",
+     "problem": "Given $N$ objects $(2 <= N <= 11)$, any two of them can be tied by one of the relations \"=\" or \">\". How many different arrangements are possible? For example, if $N = 2$ then there exist 3 different arrangements: A=B, A>B, B>A.\n\n**Input data** File INPUT6.TXT containing one integer $N$.\n\n**Output** File OUTPUT6.TXT must contain one integer for the number of possible arrangements.\n\n## Example\n\n$$\\begin{array}{c|c} \\text{INPUT6.TXT} & \\text{OUTPUT6.TXT} \\\\ \\hline 3 & 13 \\end{array}$$"
+    }
+   ]
+  },
+  {
+   "year": 1998,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Closed Domains",
+     "task_type": "batch",
+     "problem": "A plain square domain is divided by a grid into $N$ by $N$ small square pixels $(N <= 200)$. Each pixel has coordinates $x$ and $y$ in a rectangular system of coordinates with $x$ and $y$ being integers in a range $0..N-1$. Vertical, horizontal and diagonal (at 45 and 135 degrees) lines can be drawn by coloring in black the underlying pixels. Two lines, obtained in this way, cannot touch each other. A vertical, horizontal or diagonal line is specified by a pair $(a,*)$, $(*,b)$ or $(a,b)$, respectively. In this notation, $a$ is the $x$-coordinate of the intersecting point of the line by the $x$-axis and $b$ is the $y$-coordinate of the intersecting point of the line by the $y$-axis. Some intersecting points may be located outside the given square domain. The line (0,0) coincides with the main diagonal line of the square. Two lines touch each other if every pixel belonging to one of them has at least one adjacent (upper, lower, left, right, or diagonal) pixel belonging to the other line.\n\nA part formed by pixels of the given square domain is called closed domain if it is surrounded entirely by lines. The area of this closed domain is the count of pixels located inside it.\n\nWrite a program P1.EXE that inputs the size N of the square and the data for M lines, no any two of them touching each other. The program should compute the area of the largest closed domain.\n\n**Input data** are read from a text file IN1.TXT. The first row of this file contains the numbers $N$ and $M$, divided by a space. The next $M$ rows contain the specifications of the given lines, each one on a separate row.\n\nThe **output** file OUT1.TXT must contain only a value of the computed area.\n\n## Example\n\n### Sample Input 1\n\n```input\n40 4\n8 *\n* 28\n-4 4\n42 42\n```\n\n### Sample Output 1\n\n```output\n85\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Operations on Sets",
+     "task_type": "batch",
+     "problem": "Given the set {1, 2, ... , 500}, we denote a subset of its elements by a capital letter from the alphabet A, B, ..., Z. The content of a subset we denote by a comma separated list of elements, written between brackets \"{\" and \"}\". The union and intersection of the sets A and B are represented by A+B and respectively by A*B. The complement of a subset A is denoted by -A. Using these 3 operations \"+\", \"*\", \"-\", brackets \"(\" and \")\" and subset's names, we can build expressions.\n\nTwo operators are introduced:\n\n`LET <subset's name>=<list of elements>`\n\ndefines a subset's name for a subset containig elements written on the right hand side.\n\n`FIND <expression>`\n\nevaluates the subset defined by <expression> using the current contents of subset's names appeared in it and outputs the number of its elements.\n\nWrite a program P2.EXE that inputs and executes a sequence of the above defined operators.\n\n**Input data** are read from a text file IN2.TXT. This file contains one operator in each row and ends by special statement STOP.\n\nThe **ouput** file OUT2.TXT must contain the computed numbers of elements, each on a separate row, according to the every FIND operator in the input data.\n\n## Example\n\n### Sample Input 1\n\n```input\nLET A={18,28,38,48,58,68,78,88,98}\nLET B={91,92,93,94,95,96,97,98,99}\nFIND (-A)*B\nLET C={11,22,33,44,55,66,77,88,99}\nFIND (A+B)+C\nSTOP\n```\n\n### Sample Output 1\n\n```output\n8\n24\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Committees",
+     "task_type": "batch",
+     "problem": "The Board of the Union of Great Thinkers (BUGT) includes $N$ members $(N <= 21)$, which we denote by $1, 2, \\ldots, N$. In order to ensure a better management, BUGT decides to constitute $M$ working committees $(M <= N)$. Each committee has a chairman. Any member of BUGT might be elected in any committee, but one person cannot be a chairman of more than one committee.\n\nWrite a program, that inputs $N$, $M$ and the members of each committee. The program should assign a chairman to each committee. It is supposed that one feasible assignment is possible at least.\n\n**Input data** are read from a text file IN3.TXT. The first row of this file contains the numbers $N$ and $M$, divided by a space. In each one of the next $M$ rows, the members of the next committee are written as integers separated by single spaces.\n\n**The output** file OUT3.TXT must have $M$ rows, each containing one member's number of the proposed chairman in the same order as the committees are listed in the input file.\n\n## Example\n\n### Sample Input 1\n\n```input\n5 5\n1 2 3 4\n1 3\n1 3 4\n1 2 3 4\n2 3 5\n```\n\n### Sample Output 1\n\n```output\n1\n3\n4\n2\n5\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Double Prime Numbers",
+     "task_type": "batch",
+     "problem": "Let us denote by $\\{a_i\\}$ the sequence ot the prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, ... . The members of another sequence $\\{b_i\\}$ are composed by the elements of $\\{a_i\\}$ binding together every subsequent pair: 23, 57, 1113, 1719, 2329, 3137, ... . One more sequence $\\{c_i\\}$ we define as a subsequence of $\\{b_i\\}$, which members are all the prime numbers belonging to $\\{b_i\\}$. We have $c_1 = 23, c_2 = 3137, \\ldots$ . Write a program, that for a given $j$ $(1 <= j <= 150)$ computes the value of $c_j$.\n\nThe **input** file INPUT.TXT contains one number $j$.\n\nThe **output** file OUTPUT.TXT must contain the value of $c_j$.\n\n## Example\n\n### Sample Input 1\n\n```input\n5\n```\n\n### Sample Output 1\n\n```output\n167173\n```"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "A Number Game",
+     "task_type": "batch",
+     "problem": "Let us consider a game. Given $n$ chips $(0 < n <= 70)$ and a constant number $m\\ (0 < m <= 20)$, two players, A and B, make subsequently moves. The player A starts first. On his move, each player thinks of some positive integer $k$, $k <= \\min(m,n)$, and this is the number of chips he take away. It is not allowed to use twice the same number $k$, i.e. such number that has been already used at some previous move, in spite of whom that move was belonged to. The game ends, when none of the players can make a move. The player, who has made the last move, is the winner.\n\nThe **input** file INPUT.TXT contains two numbers, $n$ and $m$, written at first row and separated by a space.\n\nWrite a program, that reports which player has a winning strategy and writes into the output file OUTPUT.TXT the following data:\n\nRow 1 contains who has a winning strategy.\n\nThe next rows must contain all the possible moves of A in increasing order, each followed either by the word \"winning\" or by one winning move replied by B.\n\n## Example 1\n\n### Sample Input 1\n\n```input\n3 2\n```\n\n### Sample Output 1\n\n```output\nB wins\n1 2\n2 1\n```\n\n## Example 2\n\n### Sample Input 2\n\n```input\n7 4\n```\n\n### Sample Output 2\n\n```output\nA wins\n1 winning\n2 winning\n3 4\n4 3\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Maze with Gates",
+     "task_type": "batch",
+     "problem": "A man loses his way in a maze. The maze is a rectangular array with $m$ by $n$ cells. Each cell can be\n\n• a *wall*; crossing this cell is not allowed;\n• a *floor*; free crossing is possible;\n• a *gate*; crossing is not permitted until a proper key is turned on (see the cell-key below). When this key is turned on, the gate becomes open and the man can pass through it as this is a floor. The gate remains open during the next 20 moves. After expiring the time (i.e. number of moves), the key must be turned on in order to become the gate open again. If the gate is being closed while the man is within it, he cannot pass. If the man enter a cell-key with the corresponding gate being open, then the closing counter for this gate is reset agian to 20.\n• a *cell-key*; it corresponds to a specific gate. When the man enter a cell-key, the corresponding gate becomes open and remains in this state for the next 20 moves. Each gate has only one key and vice-versa, i.e. there are not two keys for any gate, neither a gate without a key nor a key without a corresponding gate.\n\nWrite a program, that find the shortest path to escape from the maze.\n\n**Input data** are read from a text file INPUT.TXT. The first row of this file contains man's coordinates ($x$, $y$; $1 <= x <= m$, $1 <= y <= n$). The cell $(x,y)$ is a floor. The second row contains two numbers, $m$ and $n\\ (m, n <= 50)$, the width and the length of the maze. Each of the next $n$ rows contains a set of $m$ numbers. Every integer in them describes a cell of the maze:\n\n• -1 is a wall;\n• 0 is a floor;\n• 1 thru 20 are gates;\n• 101 thru 120 are cell-keys; A number $j\\ (101 <= j <= 120)$ means that this key is intended for the gate numbered by $j-100$.\n\nThe **output** file OUTPUT.TXT must contain one integer, which is equal to the length of the shortest path to escape from the maze or 0 if an escape is not possible.\n\n## Example\n\n### Sample Input 1\n\n```input\n2 2\n8 6\n-1 -1 -1 -1 -1 -1 -1 -1\n-1 0 0 0 7 0 0 0\n-1 0 -1 -1 107 -1 -1 -1\n-1 0 0 0 0 -1 -1 -1\n-1 -1 -1 -1 -1 -1 -1 -1\n```\n\n### Sample Output 1\n\n```output\n21\n```"
+    }
+   ]
+  },
+  {
+   "year": 1999,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "The Maximal Square",
+     "task_type": "batch",
+     "problem": "A square table with N by N cells (3 <= N <= 60) contains integers. Each of them belongs to the interval [-9, 9]. Any square part of the table, that consists of K subsequent rows and K subsequent columns (1 <= K <= N), is called a square. The total sum of all the integers located in the cells of a square, is called a sum of the square.\n\nWrite a program SQR.EXE that finds out the maximal sum of a square within a given table.\n\nThe **input data** are read from text file SQR.INP. In the first row of this file, there is written the size N of the table. Each one of the next N rows contains N integers representing the corresponding row of the table. The integers are separated by a space.\n\nThe **output** must be written into a text file SQR.OUT with a single row containing the obtained maximal sum.\n\n## Example\n\n### Sample Input 1\n\n```input\n4\n2 -8 4 -6\n7 1 -5 3\n-9 7 6 5\n8 3 2 -4\n```\n\n### Sample Output 1\n\n```output\n20\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Servicing Stations",
+     "task_type": "batch",
+     "problem": "A company offers personal computers for sale in N towns (3 <= N <= 35). The towns are denoted by 1, 2, ..., N. There are direct routes connecting M pairs from among these towns. The company decides to build servicing stations in several towns, so that for any town X, there would be a station located either in X or in some immediately neighbouring town of X.\n\nWrite a program BAS.EXE for finding out the minumum number of stations, which the company has to build, so that the above condition holds.\n\nThe **input** data are read from text file BAS.INP. In the first row of this file, there are written number N of towns and number M of pairs of towns directly connected each other. The integers N and M are separated by a space. Every one of the next M rows contains a pair of connected towns, one pair per row. The pair consists of two integers for town's numbers, separated by a space.\n\nThe **output** must be written into a text file BAS.OUT with a single row containing the obtained minimum.\n\n## Example\n\n### Sample Input 1\n\n```input\n8 12\n1 2\n1 6\n1 8\n2 3\n2 6\n3 4\n3 5\n4 5\n4 7\n5 6\n6 7\n6 8\n```\n\n### Sample Output 1\n\n```output\n2\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Point of View",
+     "task_type": "batch",
+     "problem": "In the plane, there are given N straight line segments (1 <= N <= 1000). Their endpoints have nonnegative integer coordinates not exceeding 20000. The line of each segment and the coordinate axes form together a right isosceles triangle. No any two segments have a common point.\n\nWe say, that a segment is visible from the origin O of the coordinate system, if there exists a point X on the segment, so that line segment OX does not intersect any other given segment.\n\nWrite a program GLE.EXE, that on given set of line segments, finds out the number of these segments, which are visible from the origin O.\n\nThe **input** data are read from text file GLE.INP. The first row contains number N of the segments. Any one of the next N rows contains four positive integers, X1, Y1, X2 and Y2, separated by a space. The first pair represents coordinates of one endpoint, whereas the second pair represents coordinates of another endpoint of the corresponding segment.\n\nThe **output** must be written into a text file GLE.OUT with a single row containing the obtained result.\n\n## Example\n\n### Sample Input 1\n\n```input\n4\n3 13 11 5\n14 1 10 5\n10 14 20 4\n5 6 10 1\n```\n\n### Sample Output 1\n\n```output\n3\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Fruits",
+     "task_type": "batch",
+     "problem": "Visiting the fruit market, an eminent professor in mathematics always buys pieces of fruit in such a way, that they form a package exactly weighing a kilogram. His student decides to behave in the same way. The professor can perform all the necessary computations in his mind, but the student needs a portable computer.\n\nThe student can weigh in grams every piece of fruit he found on display and then enter the obtained values into a computer program. Help the student writing this computer program for finding out whether a package of exactly one kilogram could be formed. If it is possible, the program should output how to combine pieces in order to prepare the package.\n\n**Input** data are read from text file FRUITS.IN. The first row of this file contains number N of pieces (1 <=N <= 50). At each one of the next N rows, an integer (between 1 and 1000) is given for the weight of the corresponding piece of fruit.\n\n**Output** must be written into a text file FRUITS.OUT. This file should contain the world NO, if it is not possible to satisfy the requirements, or weights of a found combination, each row containing a number from among the input, which total sum is equal to 1000.\n\n## Example\n\n### Sample Input 1\n\n```input\n5\n200\n300\n200\n400\n500\n```\n\n### Sample Output 1\n\n```output\n500\n200\n300\n```"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Star",
+     "task_type": "batch",
+     "problem": "A board contains 48 triangular cells. In each cell, there is written a digit (in a range from 0 through 9). Every cell belongs to two or three lines. These lines are marked by letters from A through L.\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/bgoi-1999-2-2-fig1.png\n\nAn example is depicted on the Figure. There, the cell containing digit 9, belongs to lines D, G and I. The cell containing digit 7, belongs to lines B and I.\n\nFor each line, A, B, C, ..., L, we consider the largest digit lying on it. In the above example, the largest digit for line A is 5, for line B is 7, for line E is 6, for line H is 0, for line J is 8 and so on.\n\nWrite a program, that inputs the largest digit for any one of the depicted 12 lines. The program should find out the smallest and the largest possible sum of digits located in all the cells of the board.\n\n## Input\n\nThe first row of text file STAR.IN contains 12 digits, each two of them separated by a space. The first of these digits means the largest one in line A, the second means the largest one in line B, and so on, the last digit means the largest one in line L.\n\nYour program must write into the output file STAR.OUT the values of the smallest and of the largest possible sum of digits located in the cells of the board. These two values should be separated by one space exactly. If there does not exists a solution, your program must outputs the words NO SOLUTION instead of the above two values.\n\n## Example\n\n### Sample Input 1\n\n```input\n5 7 8 9 6 1 9 0 9 8 4 6\n```\n\n### Sample Output 1\n\n```output\n40 172\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Scales",
+     "task_type": "batch",
+     "problem": "https://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/bgoi-1999-2-3-fig1.png\n\nOn the figure, there is depicted a complicated device for weighing. The device stands in a state of equilibrium. This means, that a balance exists for any arm of the device. In the example, there are 5 weights, respectively by 1, 2, 3, 4, and 5 kilograms. The distance between any two adjacent marked points is 1 meter.\n\nWe can check the balance through the following computations:\n\n`-3*3 + (-1)*5 + 2*(1+2+4) = 0` (upper arm)\n\n`-2*1 + (-1)*2 + 1*4 = 0` (lower arm)\n\nThe structure of the device is given by a string. For the device on the Figure, the string is the following:\n\n`(-3,-1,2(-2,-1,1))`\n\nFind out which weights should be hanged, so that the device will stand in a state of balance. Write the answer as a string. For example, a solution for the above given example is\n\n`(3,5,(1,2,4))`\n\nWrite a program, that inputs the structure of a device using the input text file, then computes the weights and outputs the result into a file.\n\nIf there are places for N weights, you should use weights from 1 through N kilograms, each weight exactly once. Suppose N <= 17 and assume that there are no more than 7 weights in each arm. If there exists more than one solution, you should output one of them.\n\n## Input\n\nIn a single row of input file MOBILE.IN, there is given a string representing the structure of the device. All numbers are integers in a range from -50 through 50.\n\nWrite without spaces into output file MOBILE.OUT the string found by your program.\n\n## Examples\n\n### Sample Input 1\n\n```input\n(-3(-1(-1(-1,1,2),3),2),3(-2,1,2),6(-2,3))\n```\n\n### Sample Output 1\n\n```output\n((((8,6,1),5),10),(9,4,7),(3,2))\n```\n\n### Sample Input 2\n\n```input\n(-8,-4(-5,-3,-1,1),-2(-1,1,3),2(-1(-3,-2,1(-2,1,3)),1,3),6)\n```\n\n### Sample Output 2\n\n```output\n(10,(1,2,4,15),(14,5,3),((6,8,(16,11,7)),9,13),12)\n```"
+    }
+   ]
+  },
+  {
+   "year": 2000,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Contours",
+     "task_type": "batch",
+     "problem": "With a rectangular coordinate system *Oxy* in the plane, a list of $N$ rectangles is given. Their sides are parallel to the coordinate axes. Some rectangles may overlap each other, but any two of them cannot have a common vertex and any two of their sides cannot have a common part that is a line segment Two sides from different rectangles may intersect themselves at one point at most, and this point cannot be a vertex. A point is called contour point for a given rectangle if this point belongs to rectangle's side or coincides with rectangle's vertex. A contour of a given rectangle is the set of all of its contour points. The configuration of all the given rectangles has the following property: starting from an arbitrary contour point of any rectangle, it is possible to arrive at any other contour point of any other rectangle by moving along contours.\n\nWrite programme CONTOUR.EXE for travelling over all the contour points so that the sum of the passed distances is minimal.\n\nThe **input data** are read from text file CONTOUR.INP. In the first row of this file, the number $N$ $($0 < N < 20$)$ of the rectangles is written. Each one of the next $N$ rows contains 4 integers. The first two of them are x- and y- coordinates of some vertex of the subsequent rectangle, while the next two integers in the same row are x- and y- coordinates of the corresponding opposite vertex.\n\nThe **output** must be saved as text file CONTOUR.OUT. In the first row of this file, an integer $M$ must be written, indicating the number of segments in the found itinerary. After the first row, $M+1$ rows must come next, each of them containing a pair of x- and y- coordinates of the consecutive vertex of the piecewise straight line by which all the contour points are traversed.\n\nAll the numbers meaning coordinates in the input and output files are written as fixed point numbers with no more than 3 decimal digits before and after the decimal point. Numbers written on a shared row are separated by a single space.\n\n## Example\n\n### Sample Input 1\n\n```input\n2\n0. 3. 3. 0.\n2. 4. 4. -1.\n```\n\n### Sample Output 1\n\n```output\n10\n0. 0.\n0. 3.\n2. 3.\n2. -1.\n4. -1.\n4. 4.\n2. 4.\n2. 3.\n3. 3.\n3. 0.\n0. 0.\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Equal",
+     "task_type": "batch",
+     "problem": "A finite sequence of positive integers is given. Some of these integers may be equal to others in the sequence. Write programme EQUAL.EXE that distributes the given integers into subsequences so that the number of these subsequences should be the largest possible one, all the subsequences should have the same number of elements and the sum of the elements in each subsequence should be equal to the sum of elements of any other subsequence. Each integer from the initially given sequence should stand in exactly one of the obtained subsequences.\n\nThe **input data** are read from text file EQUAL.INP. In the first row of this file, the number $N\\ ($0 < N < 100$)$ of the integers in the given sequence is written. Each one of the next $N$ rows contains a consecutive element of the sequence. Each one of these integers is positive and less than 999.\n\nThe **output** must be saved as text file EQUAL.OUT. In the first row of this file, an integer $M$ must be written, indicating the number of the found subsequences. In each one of the next $M$ rows, the elements of a next subsequence must be placed; all the elements of one subsequence in one row, separating any two neighbouring elements by a single space.\n\n## Examples\n\n### Sample Input 1\n\n```input\n4\n1\n2\n3\n4\n```\n\n### Sample Output 1\n\n```output\n2\n1 4\n2 3\n```\n\n### Sample Input 2\n\n```input\n4\n1\n1\n1\n1\n```\n\n### Sample Output 2\n\n```output\n4\n1\n1\n1\n1\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Heavy Rain",
+     "task_type": "batch",
+     "problem": "A town has $M$ streets $(M<2000)$ and $N$ crossing points denoted by $1, 2,\\ldots, N\\ (N < 1000)$. Each street connects two crossing points. Each crossing point has an altitude above sea level expressed by an integer in the interval [100, 200]. The length of each street is given by an integer in the interval [10, 1000]. At one time, a heavy rain fell over all the streets. The quantity of water fallen onto a street was equal to street's length. If an endpoint of a street is lower situated than the other endpoint, then all the water run into the lower endpoint. If the two endpoints have the same altitude, then the water run into both of them in an equal manner. If there exists a crossing point such that several streets go away from it connecting other crossing points with a lower altitude, then all the water run into these crossing points in an equal manner. If there exists a crossing point such that all the streets, that go away from it, have their other endpoints with altitudes that are higher or equal to the altitude of the first crossing point, then all the water disappears (runs into the sewerage system).\n\nWrite programme FLOW.EXE that finds out all the crossing points, where the water disappears, and output the quantity of disappeared water for every crossing point of that kind.\n\nThe **input data** are read from text file FLOW.INP. In the first row of this file, the numbers $N$ and $M$ are given, separated by a single space. Each one of the next $N$ rows contains the altitude of the subsequent crossing point, all of them being ordered by their numbers. Each one of the last $M$ rows describes a street and contains 3 values: the numbers of both the endpoints and street's length. These values are separated by a single space.\n\nThe **output** must be saved as text file FLOW.OUT and this file must contains as many rows as the crossing points are. Each one of these rows must contains two values: crossing point's number and the quantity of disappeared water (approximated to the 4-th decimal digit after the decimal point). The rows must be arranged in an increasing order according crossing point's numbers.\n\n## Example\n\n### Sample Input 1\n\n```input\n5 7\n130\n110\n150\n110\n180\n1 2 50\n1 3 50\n2 3 70\n2 4 30\n2 5 60\n3 5 40\n4 5 20\n```\n\n### Sample Output 1\n\n```output\n2 285.0000\n4 35.0000\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Vector-sum",
+     "task_type": "batch",
+     "problem": "With a rectangular coordinate system *Oxy* in the plane, a point $A$ and a set of several non-zero vectors are given. The point $A$ is different from the beginning of the coordinate system.\n\nWrite programme SUM.EXE that finds out a sum containing some of the given vectors so that if the beginning of the obtained vector-sum is placed onto the beginning of the coordinate system, the endpoint of the sum will coincide with the point $A$. It is not obligatory that all the given vectors will participate in the sum. Moreover, any given vector may participate not only once, but up to 5 times.\n\nThe **input data** are read from text file SUM.INP. In the first row of this file, two numbers $x$ and $y$ are given, meaning the x- and y- coordinates of the point $A$. The next row contains number $N\\ ($0 < N < 15$)$ of the given vectors. Each one of the next $N$ rows contains 2 values: x- and y- coordinates of the subsequent vector.\n\nThe **output** must be saved as text file SUM.OUT. In the first row of this file, it must be written number $M$ that is equal to the count of the used vectors or 0, when the problem has no solution. If $M > 0$, the file must contain $M$ more rows. Each one of them must contain 3 values: x- and y- coordinates of the consecutive used vector and a multiple, that shows how many times this vector participates in the sum.\n\nAll the numbers meaning coordinates in the input and output files are written as fixed point numbers with no more than 3 decimal digits before and after the decimal point. Numbers written on a shared row are separated by a single space.\n\n## Example\n\n### Sample Input 1\n\n```input\n5. 5.\n2\n-1. -1.\n1. 1.\n```\n\n### Sample Output 1\n\n```output\n1\n1. 1. 5\n```"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Tickets",
+     "task_type": "batch",
+     "problem": "A transportation company maintains a bus line between two towns with several intermediate stops. The costs of tickets for travelling between any two of these stops are announced. A passenger must travel from the beginning to the end of the bus line. If the passenger wills, he may not buy a ticket for the whole travel at once. Instead, he can buy tickets for travelling between pairs of stops, chosen by him. At any time during his travel, he must have a valid ticket for the current part of the line between the stops. The passenger is not allowed to have more than one ticket at the same time. Moreover, he cannot go back between any two stops.\n\nWrite program TICKETS.EXE that finds how the tickets should be bought, so that the whole travel would be the cheapest one.\n\nThe **input data** are read from text file TICKETS.INP. In the first row of this file, the number $N\\ ($1 < N < 50$)$ of stops is written. It includes the initial and final stops. It follows $N(N-1)/2$ rows in the file. Each one of them contains 3 values, separated by a single space: two stop's numbers and ticket's cost for travelling between them. All the possible costs between any two stops are written in these rows. The stops are numbered by 1 through N. The initial stop has number 1, while the last one has number $N$. The ticket's cost is a fixed point number, with no more than 3 decimal digits before the decimal point and with exactly 2 digits after the decimal point.\n\nThe **output** must be saved as text file TICKETS.OUT. In the first row of this file, the number $M$ of the bought tickets must be written. Each one of the next $M$ rows must contain two values: a pair of stop's numbers for which a ticket is bought.\n\n## Example\n\n### Sample Input 1\n\n```input\n4\n1 2 3.00\n1 3 9.00\n1 4 9.00\n2 3 7.00\n2 4 16.00\n3 4 10.00\n```\n\n### Sample Output 1\n\n```output\n2\n1 3\n3 4\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Street",
+     "task_type": "batch",
+     "problem": "In a town, all the houses are divided into two regions. At town's governing body, a question was posed, if it is possible to build a straight street separating both regions. This street should not pass across the houses.\n\nWrite program STREET.EXE that solves the posed problem.\n\nThe **input data** are read from text file STREET.INP. From the beginning of the file, the coordinates of the houses belonging to the first region are written; each house in a separate row. After that, a row containing 0 0 folows. Starting from the next row of the file and going to the end, the coordinates of the houses belonging to the second region are written; again, each house in a separate row. Every coordinate value is an integer, no greater than 5000. The number of houses in any of both regions is no greater than 10000.\n\nThe **output** must be saved as text file STREET.OUT. It must contain a single row with 4 values, x1, y1, x2, y2, where either x1, y1, and x2, y2 are coordinates of any two different street's points (fixed point numbers with no more than 2 decimal digits after the decimal point), or each one of these four numbers must be 0 in case the street cannot be built.\n\n## Example\n\n### Sample Input 1\n\n```input\n10 10\n10 15\n30 12\n23 13\n0 0\n34 14\n18 28\n29 20\n37 22\n38 26\n```\n\n### Sample Output 1\n\n```output\n35.0 10.0 18.0 25\n```"
+    }
+   ]
+  },
+  {
+   "year": 2001,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Conference",
+     "task_type": "batch",
+     "problem": "An important meeting of two countries was attended by $M$ representatives from the first country and by $N$ representatives from the second ($M$ and $N$ are no greater than 1000; representatives are numbered by $1, 2, \\ldots, M$ and by $1, 2, \\ldots, N$, respectively). Beforehand, it was selected $K$ pairs of negotiators. In each pair, one person belongs to the first country, while the other person belongs to the second country. Every representative from each country was assigned to one such pair at least. The representatives were placed in different rooms in the building, where the meeting was held. The technical personnel had got an instruction to connect with direct telephone lines some pairs of room, so that any representative should be able to use a direct telephone connection to one, at least, representative that shares the same pairs for negotiation with him/her. The cost of telephone connection between any two rooms is a constant. The technical personnel should carry out their tasks with spending minimum resources.\n\nWrite a program CONF.EXE that finds out the minimum number of direct telephone lines according to the above requirements.\n\nThe **input** text file CONF.INP begins with a line containing numbers $M$, $N$ and $K$, separated by a space. Every one from the next $K$ lines contains one pair of negotiators $P1$–$P2$, where $P1$ is a representative from the first country and $P2$ is a representative from the second. The two numbers, $P1$ and $P2$, are separated by a space.\n\nThe **output** should be written in a text file CONF.OUT. This file should contain only one line with the number found by your program.\n\n## Example\n\n### Sample Input 1\n\n```input\n3 2 4\n1 1\n2 1\n3 1\n3 2\n```\n\n### Sample Output 1\n\n```output\n3\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Power",
+     "task_type": "batch",
+     "time_limit": "5 s",
+     "problem": "Given integers $N$, $M$ and $Y\\ ($0 < N < 999$, $1 < M < 999$, $0 < Y < 999$)$, write a program POWER.EXE, that finds out all the integers $X\\ (X = 0, 1, \\ldots, M-1)$, such that the division of $M$ by the $N$-th power of $X$ gives a remainder equal to $Y$, i.e. $X^N \\bmod M = Y$.\n\nThe **input** data are read from a text file POWER.INP. The file contains integers $N$, $M$ and $Y$, written in one line and each two of them separated by a space.\n\nThe **output** should be written as a sequence of one or several different integers each two of them separated by a space and placed in an incresing order in an output text file POWER.OUT. If such integers do not exist, your program should write in the file the number –1.\n\n## Example\n\n### Sample Input 1\n\n```input\n2 6 4\n```\n\n### Sample Output 1\n\n```output\n2 4\n```\n\nAllowed program run time: 5 seconds."
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Squares",
+     "task_type": "batch",
+     "time_limit": "5 s",
+     "problem": "In the coordinate plane, $N$ squares $($0 < N < 100$)$ and a point $P$ are given. A distance between a point $P$ and a square is defined as the smallest possible length of a straight line segment connecting the point $P$ and some point (contour or internal) of the square. In the case, when the point $P$ is internal for the square, then the distance is assumed to be equal to 0. Some given squares may overlap partially or completely each other. Also, some squares may have coincidental vertices as well as having all its vertices being on the same point. Write a program SQUARE.EXE, that sets in an increasing order all the given squares according to their distances from the point $P$.\n\nThe **input** data must be read from the text file SQUARE.INP. The first line of the file contains the integer $N$. In every one of the next $N$ lines a set of 4 integers is given. They belong to the interval (–9999, 9999). The first two of these integers are $x$- and $y$-coordinates of some vertex of the subsequent given square. The second two integers are $x$- and $y$-coordinates of the opposite vertex of the same square. At the end, the file contains one more line, in which the $x$- and $y$-coordinates of the point $P$ are given. Anywhere, every two adjacent integers, that are in one line, are separated by a space.\n\nThe **output** data should present a sequence of numbers of all the given squares in an order found by your program (Each square has received its number consequently according to its appearence in the input file). In the case, when two squares have the same distances to the point P, then their numbers must be written in the output sequence according to their actual increasing order. The name of the output text file should be SQUARE.OUT. The numbers in it should be written in one line and any two of them, that are adjancent, should be separated by a space.\n\n## Example\n\n### Sample Input 1\n\n```input\n2\n0 0 1 1\n0 3 1 4\n0 0\n```\n\n### Sample Output 1\n\n```output\n1 2\n```\n\nAllowed program run time: 5 seconds."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Game",
+     "task_type": "interactive",
+     "time_limit": "5 s",
+     "problem": "The following game is considered: Given are an even number of stiff paper cards. On each of them an integer is written. All the cards are placed in a line. The game is played by two players with alternating turns. At his turn, the player takes away one card that is standing in the endmost left or in the endmost right place in the line. The game is over when there is no card to be taken. At the end of the game, the winner is that player who has collected cards with a greater total sum of integers. The game is finish with neither side winning, when the sums of the two players are equal.\n\nYour task is to write a program GAME.EXE, that will play against a program, supplied by the jury. Your program begins the first move of the game and your goal is to win. The game should be fulfilled in the following way: At the beginning, your program should read all the data from the input file and close it. After that, your program should call several times jury's function oppo in a way you have decided. The function oppo has one input parameter, that should be assigned with a value 1 or 2 each time your program calls this function. The value 1 of that parameter means that you play a move, corresponding to taking a card from the endmost left-hand side of the line, while the value 2 means that you play by taking a card from the endmost right-hand side. The function oppo returns a value equal to 1 or 2. This value shows how jury's program replies to your move. The value 1 means that jury's program takes a card from the endmost left-hand side, while the value 2 means that a card has been taken by jury's program from the endmost right-hand side.\n\nWhen your program calls the function oppo for the last time, i.e. when the game is over, the function oppo stops the run of your program.\n\nThe **input** data should be read from the text file GAME.INP. This file has two lines. The first line contains an integer $N\\ ($1 < N < 100$)$, that is equal to the number of the given cards. The second line contains $N$ integers, ordered in the same way as the cards are arranged from left to right. These integers are positives in the range from 1 to 99. Any two of them, which are adjacent in the input file, are separated by a space.\n\nYour program should not write any output files.\n\nAllowed run time for your program is 5 seconds.\n\n*Remark for Turbo C/C++ programmers*: You have given two files: OPPO.H and OPPO.OBJ. Include the directive #include “OPPO.H” in your program. Use a project file with included GAME.CPP and OPPO.OBJ. Apply the following compiler options: Model Small, Calling Convention C, C++ Compiler always.\n\n*Remark for Turbo Pascal programmers:* You have given a file U_OPPO.TPU. The function oppo has the following definition: function oppo(p:integer):integer; You should include in your program the statement: uses u_oppo;\n\n*Remark for C/C++ programmers*: You have given two files: OPPO.H and OPPO.OBJ. Include the directive #include “OPPO.H” in your program. Compile your program using the command line: gpp <your source> game.obj.\n\n*Renark for Free Pascal programmers:* You have given two files: U_OPPO.PPU and U_OPPO.O. The function oppo has the following definition: function oppo(p:integer):integer; You should include in your program the statement: uses u_oppo;"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Covering",
+     "task_type": "batch",
+     "time_limit": "5 s",
+     "problem": "Given $N\\ ($0 < N < 100$)$ segments on a straight line. Each segment is defined by coordinates of its two endpoints $a_i$ and $b_i$, $i = 1, \\ldots, N$. These coordinates are integers within the range (-999, 999). Some segments might overlap partially or entirely each other. Write a program COVER.EXE, that finds out what is the minimal number of the given segments which should be removed, so that any two of the remaining segments would not have any inner common point, i.e. a point that belongs to both segments and that is inner for one of the segments at least.\n\nThe **input** data should be read from the text file COVER.INP. The first line of the file contains the integer $N$. It follows $N$ lines. Each one of them contains two integers, separated by a space. Every such pair defines coordinates of both endpoints of the subsequent given segment.\n\nThe **output** of your program should be written in a text file COVER.OUT. In the first line of the file, an integer equal to the number of the remaining segments should be written. It should follow so many lines in the output file. In any one of them, the coordinates of the left-hand and the right-hand endpoints of a subsequent remaining segment should be written. These coordinates should be separated by a space. The coordinates of the left-hand endpoints should be arranged according to their increasing order. In the case, when the problem has more than one solution, your program should output only one of them, no matter which.\n\n## Example\n\n### Sample Input 1\n\n```input\n3\n6 3\n1 3\n2 5\n```\n\n### Sample Output 1\n\n```output\n2\n1 3\n3 6\n```\n\nAllowed program run time: 5 seconds."
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Jeep",
+     "task_type": "batch",
+     "time_limit": "5 s",
+     "problem": "A jeep in a desert region should reach a point located $N$ km away. The fuel consumption is 1 liter per km. The jeep has a fuel tank containing $M$ liters. There is an unlimited amount of fuel at the starting point. Anywhere along the route to the final point there is an unlimited number of unbounded empty fuel tanks. Anytime, the jeep can store some amount of its fuel in any route fuel tank or can take fuel previousely stored by it during its travel. Write a program JEEP.EXE, that computes the minimum amount of fuel (measured in liters) necessary to reach the final point.\n\nThe **input** data should be read from the text file JEEP.INP. The file contains a line with two integers $N$ and $M$, separated by a space. The following restrictions applied: $N < 32000$, $0 < N < 5M$, $M < N$.\n\nThe **output** of your program should be written as an integer (amount of the fuel rounded to the nearest whole number above) in the text file JEEP.OUT.\n\n## Example\n\n### Sample Input 1\n\n```input\n1000 500\n```\n\n### Sample Output 1\n\n```output\n3838\n```\n\nAllowed program run time: 5 seconds."
+    }
+   ]
+  },
+  {
+   "year": 2002,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, Day 1",
+     "title": "Work",
+     "task_type": "batch",
+     "problem": "Completing a new building is a hard task, composed by $N$ different pieces of work, denoted by the numbers: $1, 2, \\ldots, N$ $(5 \\le N \\le 1000)$. Because of strictly limited constrains for starting times of some activities, it is not so easy to determine the moments in time $T_{1}, T_{2},\\ldots,T_{N}$, as non-negative integers, when each piece of work should start after the outset of the whole undertaking. For an example: after finishing the excavation work, it should not be delayed to pour the foundation, but afterwards, it is necessary to wait a certain period of time in order to remove the formwork for the casting the concrete.\n\nTherefore, it is specified $M$ $(5 \\le M \\le 5000)$ inequalities $T_{i} - T_{j} \\le B$ involving different pairs of starting times for particular pieces $i$ and $j$ of work. Every right hand side of any inequality contains an integer $B$, which may be different for each inequality and may have a positive or negative value in the interval (-100, 100).\n\nWrite a program `WORK.EXE`, which for a given set of inequalities of the above type, finds out a possible set of starting times for every piece of work: $T_{1}, T_{2},\\ldots,T_{N}$, or your program should point out that the given conditions are unfeasible. In case of existing several sets of possible starting times, your program should find a solution with a starting time of the earliest piece of work to coincide with the commencement of the whole untertaking, i.e. at least, one of the values $T_{1}, T_{2}, \\ldots, T_{N}$, should be zero.\n\nThe first line of the input file `WORK.INP` contains two positive integers, $N$ and $M$, separated by a space. Every one of the following $M$ lines contains three integers, $i$, $j$, and $B$ (separated by spaces), of the corresponding inequality $T_{i} - T_{j} \\le B$.\n\nIn case the conditions are feasible, the output file `WORK.OUT` should contains $N$ lines, each with a non-negative integer (at least, one of them should be zero), which is equal to the starting time of the corresponding piece of work, arranged according to piece's numbers in an increasing order. In case the conditions are unfeasible, the output file should contain a single line with a message: `NO SOLUTION`.\n\n## Examples\n\n### Sample Input 1\n\n```input\n5 8\n1 2 0\n1 5 -1\n2 5 1\n3 1 5\n4 1 4\n4 3 -1\n5 3 -3\n5 4 -3\n```\n\n### Sample Output 1\n\n```output\n0\n2\n5\n4\n1\n```\n\n### Sample Input 2\n\n```input\n5 5\n1 2 -3\n1 5 -1\n2 5 -1\n5 1 -5\n4 1 4\n```\n\n### Sample Output 2\n\n```output\nNO SOLUTION\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, Day 1",
+     "title": "Covering",
+     "task_type": "batch",
+     "problem": "A rectangular board composed of $m$ by $n$ little squares should be covered by triominoes, i.e. by figures, which can be obtained by removing an arbitrary little square from a bigger square composed of 2 by 2 little squares. For example, one triomino is\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/bgoi-2002-1-2-fig1.png\n\nWhen $mn=3k$, all the board should be covered by $k$ triominoes.\n\nWhen $mn=3k+1$, having one little square uncovered, the remaining part of the board should be covered by $k$ triominoes.\n\nWhen $mn=3k+2$, having two adjancent little squares uncovered, the remaining part of the board should be covered by $k$ triominoes.\n\nWrite a program `BOARD.EXE`, that does the following:\n\nIt reads two integers $m$ and $n$ $(m < 16, n < 16)$ from the input file `BOARD.INP`. This input file contains a single line, where the above mentioned integers are written, separated by a space.\n\nThe output file should be named `BOARD.OUT`.\n\n• a) Case $mn=3k$. When there is no possible way to cover the board, the program should output 0 (zero) in a single line. When there exists a cover containing $k$ triominoes, the program should output one possible way of covering in the following manner: the used triominoes are numbered from 1 through $k$ and the number of each triomino is written down to those little squares, which are covered by it. The output file should contain $m$ lines, each of them having $n$ numbers, separated by so many spaces, that the rightmost digits ot the numbers are aligned at every column.\n• b) Case $mn=3k+1$. Your program should find out all non-equivalent places of the uncovered little square, so that the remaining part of the board should be covered by $k$ triominoes. Two places of the uncovered little square are equivalent, when they could coincide after some rotation or turning upside-down of the board. In the first line of the output file, your program should output the amount $s$ of the non-equivalent places of the uncovered little square. It should follow $s$ lines, each containing two integers, separated by a space. The first of these integers should be row's number, and the second one should be equal to the position of the uncovered square in that row. The rows are numbered from 1 through $m$, running from up to down, and columns are numbered from 1 through $n$, running from left to right.\n• c) Case $mn=3k+2$. Your program should find out all non-equivalent pairs of places of the two uncovered adjancent little squares, so that the remaining part of the board should be covered by $k$ triominoes. Two pairs of places of the uncovered little squares are equivalent, when they could coincide after some rotation or turning upside-down of the board. In the first line of the output file, your program should output the amount $s$ of the non-equivalent places of the uncovered little squares. It should follow $s$ lines, each containing four integers, separated by spaces. The first pair of these integers should be row's and column's number of one of the uncovered little squares, and the second pair should be row's and column's number of the another uncovered little square. The numbering of rows and columns is the same as it is described in b).\n\nThe lists of non-equivalent positions in b) and c) should be lexicographically sorted and each position should be the lexicographically smallest than any other equivalent position.\n\n## Examples\n\n• **a)**\n\n### Sample Input 1\n\n```input\n3 3\n```\n\n### Sample Output 1\n\n```output\n0\n```\n\n### Sample Input 2\n\n```input\n3 4\n```\n\n### Sample Output 2\n\n```output\n1 1 2 2\n1 3 2 4\n3 3 4 4\n```\n\n**b)**\n\n### Sample Input 3\n\n```input\n1 4\n```\n\n### Sample Output 3\n\n```output\n0\n```\n\n### Sample Input 4\n\n```input\n4 4\n```\n\n### Sample Output 4\n\n```output\n3\n1 1\n1 2\n2 2\n```\n\n**c)**\n\n### Sample Input 5\n\n```input\n2 4\n```\n\n### Sample Output 5\n\n```output\n2\n1 1 2 1\n1 2 1 3\n```\n\n### Sample Input 6\n\n```input\n4 5\n```\n\n### Sample Output 6\n\n```output\n5\n1 1 1 2\n1 1 2 1\n1 2 1 3\n2 1 3 1\n2 2 3 2\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, Day 1",
+     "title": "Drain",
+     "task_type": "batch",
+     "problem": "A terrorist group made holes at different places on a big petrol pipeline. The security guard discovered the damage and have to stop up pipeline's drain. The guard has a car, that can move in both direction along the pipeline. Car's speed is a constant and equals to one unit length per one unit time. Assume the time needed to block a hole is neglectedly small, and the car does not stop when passing the holes, because the technicians can do their work very fast. Write a program `DRAIN.EXE`, that determines a place nearby some hole, where the car should be dropped by a helicopter to begin the work in such a way, that at finishing time, the smallest possible amount of petrol have to flow out.\n\nThe input data should be read from the text file `DRAIN.INP`. In the first line, a positive integer no greater than 300 is written, which specifies the number of holes. It follows so many lines, as this number, and each line contains two integers, separated by a space. The first integer is the distance (a non-negative value, at most equals to 10000) from the beginning ot the pipeline to the consecutive hole. These distances are sorted in an incresing order. The second integer is the amount of petrol flowed out per a unit time (a positive value, at most equals to $10^{9}$). Assume the petrol flows out uniformly all the time .\n\nThe output data should be written as two integers in the first and second lines of the output file `DRAIN.OUT`. The first integer should be equal to the minimal amount of petrol, which could flow out in case the technicians drive the car in an optimal way. The second integer should point out the number of the hole, where the car is dropped by the helicopter. It is known, that the repairs have been finished before an amount of $10^{9}$ units of petrol could flow out.\n\n## Example\n\n### Sample Input 1\n\n```input\n3\n1 3\n3 5\n6 2\n```\n\n### Sample Output 1\n\n```output\n20\n2\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, Day 2",
+     "title": "Game",
+     "task_type": "interactive",
+     "problem": "On a uniform square grid, composed by all points with integer coordinates $x$, $y$, ranging from $-10^{6}$ to $10^{6}$, two players $A$ and $B$ play by alternating moves the following game: Each player in his turn, using his own color, should connect a pair of adjancent points, which are not connected yet. Given a maximal number of moves, the player $A$ begins and wins, when he obtains a closed line of his color. The player $B$ wins, if he is able to prevent the player $A$ in making such a line, i.e. after the maximal allowed number of moves, the player $A$ does not win yet.\n\nWrite a program `GAME.EXE`, playing for the player $B$. Jury's program will play for the player $A$. At each call, your program should read data concerning the previous move of jury's program from the standard input and should write data concerning its own current move to the standard output. Each piece of data consists of 4 integers, separated by spaces, and presents two pairs of coordinates ($x$ and $y$) of two adjanced points, which are connected by a line segment.\n\nYour program could use an auxiliary file for writing and reading data, according your choice. This file should be named `TEMP` and placed on the current directory with a maximal size of 200 KB.\n\nJury's program plays always strictly correct moves according to the rules of the game. You will lose in case of violation the rules."
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, Day 2",
+     "title": "Permutations",
+     "task_type": "batch",
+     "problem": "Every permutation is composed by one or more cycles. Let $a_{1}, a_{2}, \\ldots, a_{n}$, be a permutation of numbers $1, 2, \\ldots, n$. For this permutation we denote $f(i) = a_{i}, i = 1, 2, \\ldots, n$. The sequence $(i_{1}, i_{2}, \\ldots, i_{m})$ is called a cycle of the given permutation, if $f(i_{1}) = i_{2}, f(i_{2}) = i_{3}, \\ldots, f(i_{m-1}) = i_{m}, f(i_{m}) = i_{1}$ and numbers $i_{1}, i_{2}, \\ldots, i_{m}$ are different. For an example, the permutaion 6, 5, 1, 4, 2, 7, 3, has 3 cycles: (1, 6, 7, 3), (2, 5) and (4).\n\nWrite a program `PERM.EXE`, which on given $n$ and $k$, finds out the number of permutations of $1, 2, \\ldots, n$, that have exactly $k$ cycles.\n\nYour program should read the numbers $n$ and $k\\ (1 \\le k \\le n \\le 20)$ from a single line of the input file `PERM.INP` and should write the result to the output file `PERM.OUT` as an integer.\n\n## Examples\n\n### Sample Input 1\n\n```input\n4 2\n```\n\n### Sample Output 1\n\n```output\n11\n```\n\n### Sample Input 2\n\n```input\n4 3\n```\n\n### Sample Output 2\n\n```output\n6\n```\n\n### Sample Input 3\n\n```input\n15 2\n```\n\n### Sample Output 3\n\n```output\n283465647360\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, Day 2",
+     "title": "Segments",
+     "task_type": "batch",
+     "problem": "There are $N$ straight line segments in the plane. Write a program OTS.EXE, that find out the number of pairs of segments with one common point at least.\n\nYour program should read the data from the input file OTS.INP. It contains $N$ lines $(N \\le 10000)$, each with 4 non-negative integers (no greater than $40\\,000$), which are equal to coordinates of both ends of a segment. The program should output the result as an integer into the file OTS.OUT.\n\n## Example\n\n### Sample Input 1\n\n```input\n1 1 3 1\n2 2 4 5\n4 2 3 5\n```\n\n### Sample Output 1\n\n```output\n1\n```"
+    }
+   ]
+  },
+  {
+   "year": 2007,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, group A, Day 1",
+     "title": "Apples",
+     "task_type": "batch",
+     "problem": "A rectangular square is divided into cells like a rectangular table. In each cell of the table a given quantity of apples is put. The table is oriented to the directions of the world: the rows are in west-east direction, while the columns are in north-south direction. Two men start moving from the most north-west cell. They can move independently but from a current position a man have to go to the neighbor east or to the neighbor south cell. Being on the cell a man takes all the apples in that cell. Write a program `apple`, which determines the maximum number of apples that the two men could take in total together.\n\nThe program has to read the input data from the standard input. On the first line the values for the number of rows M, and for the numbers of columns N are given (1 <= M, N <=70). On each of the next M lines, there are N nonnegative integers (each of them less than 1000), representing the number of apples in the cells of the corresponding row of the table (from north to south).\n\nThe program should output the maximum number of apples that could be taken to the standard output.\n\n## Example\n\n### Sample Input 1\n\n```input\n3 4\n1 0 1 0\n1 2 0 0\n3 0 0 1\n```\n\n### Sample Output 1\n\n```output\n8\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, group A, Day 1",
+     "title": "Color Bands",
+     "task_type": "batch",
+     "problem": "Assume that 256 different colors are numbered by the numbers from 0 to 255. White color is numbered by 0. A white ruler of length N cm is given. The numbers from 0 to N are written on the ruler. We have paper bands colored in some color C (a number from 0 to 255).\n\nThe following three operations are allowed:\n\n`1 I J C` – cover the part of the ruler from I-th to J-th cm with a band of color C;\n\n`2 I J` – remove the last band placed between the I-th and J-th cm. This command is only possible when the whole band is visible at the current moment;\n\n`3 I` – a question “What is the current color between the I-th and (I+1)-st cm?”\n\nWrite a program `bands`, which simulates the execution of the described commands.\n\n## Input\n\nThe first line of the standard input contains two numbers N and M, where N is the ruler length while M is the number of the following commands (1<=N<=20000, 1<=M<=100000). Each of the next M lines contains a single command.\n\n## Output\n\nFor every command of type 3 (i.e. question), the program should output on a separate line the color number that is the answer of the question.\n\n## Example\n\n### Sample Input 1\n\n```input\n5 6\n1 2 5 3\n3 0\n1 0 2 2\n3 4\n2 2 5\n3 1\n```\n\n### Sample Output 1\n\n```output\n0\n3\n2\n```\n\n## Note\n\nIn 30% of test cases N, M<=5000. In 50% of test cases there in no command of type 2."
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, group A, Day 1",
+     "title": "Ski Lift",
+     "task_type": "batch",
+     "problem": "*To & Fro Ltd.* has just finished the construction of its newest ski lift, connecting the world famous ski runs Upper Downhill and Lower Uphill. Due to financial difficulties the lift has, for the time being, only one cable car but the company management have decided to put it into operation. *To & Fro* rely extensively on group travels, that is why they have an attractive offer for their clients:\n\n• The price of one journey between the two ski runs per person is determined by their height – you pay according to your height in centimeters, i.e. a person 175 cm tall will pay 175 eurocents.\n• If a group of tourists travel together, they pay only the price that the tallest one has to pay.\n\nThe company set only a few minor requirements:\n\n• The total weight of passengers on one journey should not exceed $T$ kg.\n• The lift should not travel without passengers in neither of the two directions.\n\nA group of $N$ tourists is at present the only one which wants to use the lift to go from Upper Downhill to Lower Uphill but they do not know how much they will have to pay. Write a program `lift` to find out the minimum price that the group will have to pay.\n\n## Input\n\nYour program should read the standard input. The first line of the input contains two integers – $N$, representing the number of tourists and $T$, representing the maximum total weight of passengers on one journey $($0 < N < 15$, $100 < T < 500$)$. Each of the next $N$ lines of the standard input contains two natural numbers – the height in centimeters and weight in kilograms of each of the passengers. Each of the passengers is at most 200 cm tall and weighs 150 kg.\n\n## Output\n\nThe only line of the standard output should write the minimum price in eurocents that the group will have to pay, or 0, if the group cannot be transported.\n\n## Example\n\n### Sample Input 1\n\n```input\n3 200\n170 90\n160 80\n150 100\n```\n\n### Sample Output 1\n\n```output\n480\n```"
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, group A, Day 2",
+     "title": "Area",
+     "task_type": "batch",
+     "problem": "A rectangle $Q$ with sides parallel to the axes of orthogonal planar coordinate system and a point $T$ which is internal for the rectangle are given. $N$ lines are also given $($0 < N < 50$)$, not passing trough $T$. For each line let us consider the half of the plane defined by the line, that contain the point $T$ and to form the area of the plane that is an intersection of all such half planes. Write a program `area` to find the face of obtained area.\n\n## Input\n\nThe first line of the standard input contains the coordinates $(x_{B}, y_{B})$ of the bottom left and $(x_{E}, y_{E})$ of the upper right corner of the rectangle $Q$. The second line contains the coordinates of the point $T$. Third line contains the number $N$. Each of the following $N$ lines contains the coordinates $(x_{1}, y_{1})$ and $(x_{2}, y_{2})$ of couple of points that define one of the given lines. All coordinates are non negative integers, less than 10000. All lines, including the lines defined by the corners of the rectangle $Q$ are such that no three lines that pass through a common point.\n\n## Output\n\nThe program has to print on the standard output an integer obtained by the found face after truncation of the digits after the decimal point.\n\n## Example\n\n### Sample Input 1\n\n```input\n0 0 5000 5000\n4000 2500\n2\n2800 4100 400 4300\n800 2200 4600 80\n```\n\n### Sample Output 1\n\n```output\n14348737\n```"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, group A, Day 2",
+     "title": "Numbers, numbers, ...",
+     "task_type": "output-only",
+     "problem": "Let $N$ is a natural number and $D$ is the product of its digits in decimal positional system. Let us define an operation over $N$ giving as a result the numbers $N_{1} = N - D$ and $N_{2} = N + D$. Let us to apply the operation to $N_{1}$ and $N_{2}$, to the numbers obtained from them, and so on. The question is: is it possible, starting with given number $N$ and applying the operation, to obtain the number $N$ again. For some numbers it is easy to answer, positive or negative, of the question. For other numbers it will be difficult to find the answer and there are numbers for which finding the answer seems impossible.\n\n## Input\n\nTen files are given, named `numb.01.in`, `numb.02.in`,…, `numb.10.in`. I the single line of each file will be given 10 different integers between 0 and 1000.\n\n## Output\n\nFor each file `numb.xx.in` you have to produce a file named `numb.xx.out` containing string of length 10, composed of characters `0`, `1` and `2`. The character has to be `1`, if you established that the corresponding number in the input could be obtained by itself with applying the operation. The character has to be `0`, if you established that the corresponding number in the input could not be obtained by itself with applying the operation. If you where not able to establish the true then the character has to be `2`.\n\n## Example\n\n### Sample Input 1\n\n```input\n10 11 12 13 14 15 16 17 18 19\n```\n\n### Sample Output 1\n\n```output\n1000100010\n```\n\n## Evaluation\n\nIf your output file is the same as the file of the author you 10 points will be assigned for the test. For each `2` in your output in place where `0` or `1` is expected the result will be decreased with 1 point. If in your input there is `1` in place, where `0` is expected or the opposite – 0 points will be assigned for the test."
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, group A, Day 2",
+     "title": "Strings",
+     "task_type": "batch",
+     "problem": "The string $S$ of length $L$ is composed of the characters of given set $T$. Write a program `string` to find the number of different strings $X$ of length $P$, composed of the characters of $T$, such that $S$ is not a substring of $X$.\n\n## Input\n\nOn the first line of the standard input the string $S$ will be given $(1 \\le L \\le 2000)$. Second line of the input contains also a string such that each character of $T$ appears once in it. The characters of $T$ are small and/or capital letters of Latin alphabet (so the size of $T$ is no more than 52). On the third line of he standard input the number $P\\ (1 \\le P \\le 2000)$ will be given.\n\n## Output\n\nOn the single line of the standard output the program has to print asked number of strings reduced by modulo $10^{6}$.\n\n## Example\n\n### Sample Input 1\n\n```input\naa\nab\n3\n```\n\n### Sample Output 1\n\n```output\n5\n```\n\n**Remark.** In 30% tests the set $T$ contains 2 letters and $P \\le 20$."
+    }
+   ]
+  },
+  {
+   "year": 2009,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Final, groups A, B, Day 1",
+     "title": "Minesweeper",
+     "task_type": "batch",
+     "problem": "As any modern teenage student, Elly is involved in many extracurricular activities – theatrical art, cliff climbing, debates and mine sweeping. The last one is probably a bit shocking for you, but the job is quite interesting and not so complicated. As a beginner mines sweeper Elly has to find only where the mines are positioned in the mine field and surround them with a warning band (in order to prevent pedestrians from walking upon them). Elleonor from the other hand has no troubles at all finding the mines – her modern mobile phone (“phone” is probably a bit insulting for the device she possesses) has a 12-megapixel camera, Wi-Fi, GPS, and metal detector, which makes the job a piece of cake. After making a photo of the mine field she has to surround all mines with one piece of warning band, trying to minimize its length. Each mine is a circle with a radius $R$ and coordinates of the center $(x, y)$. Elly has showed you the map of the mine field and wonders how long should the band be. Can you help her and to write a program `minesweeper` to determine the length of the shortest band, which can surround the mines, given the coordinates and the radius of the mines?\n\n## Input\n\nOn the first line of the standard input two integer numbers $N$ and $R$ will be given – the number of the mines and their radius. On each of the next $N$ lines the coordinates $x$ and $y$ of the center of a mine will be given. The mines can overlap (in order to create more powerful blast, for example).\n\n## Output\n\nOn a singe line of the standard output the program has to print the minimal length of a band rounded to three digits after the decimal point.\n\n**Constrains:** $N$ – integer, $0 < N < 10,001$; R – integer, $0 < R < 42$; $x$ and $y$ – integer numbers, $-20\\,000 < x, y < 20\\,000$.\n\n## Example\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/bgoi-2009-1-1-fig1.png\n\n### Sample Input 1\n\n```input\n8 1\n1 4\n3 2\n7 9\n5 4\n9 5\n6 7\n9 1\n11 8\n```\n\n### Sample Output 1\n\n```output\n34.408\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Final, groups A, B, Day 1",
+     "title": "Money-boxes",
+     "task_type": "batch",
+     "problem": "The programmer Pesho is a very thrifty person. The money which he earn from web-sites design he spares in $N$ money-boxes $(1 \\le N \\le 100000)$, labeled by the integers from 1 to $N$. The intention of Pesho is to buy a new super-computer. In order to avoid the temptation to spend the money for rubbish, before the necessary sum is collected, he dropped all keys of the money-boxes in random way inside the money-boxes themselves. Fortunately, Pesho marked on a list of paper the key of which money-box in which money-box was dropped. Nowadays the necessary money was finally collected and Pesho has to open all money-boxes so as to take the money. Because no keys are available one or more money-boxes have to be broken. And Pesho don’t like to break anything. He realized that when a broken money-box contains a key of another money-box then the second money-box could be unlocked and no need to be broken. Anyway, the task of minimizing the number of the broken money-boxes seems not easy. Help Pesho. Write a program named `boxes` to determine the minimal number of money-boxes that have to be broken in order to collect all spared money.\n\n## Input\n\nThe program has to solve two test cases for one run. Each test case starts with a line of the standard input containing the number $N$ of money-boxes. Then $N$ lines follow with one integer from 1 to $N$ – on $i$-th of these lines is given the label of the money-box, where the key of the money-box with label $i$ is dropped.\n\n## Output\n\nOn a single line of the standard output the program has to print the minimal number of money-boxes that have to be broken for each of the two test cases, in the order they are given in the input. The two numbers have to be separated by an interval.\n\n## Example\n\n### Sample Input 1\n\n```input\n4\n2\n1\n2\n4\n3\n3\n3\n3\n```\n\n### Sample Output 1\n\n```output\n2 1\n```\n\n**Explanation of the example:** In the first test case the money-box 4 obviously has to be broken, because it contains its own key. To open the other money-boxes will be enough to break, for example, the money-box 1 – it contains the key that will open money-box 2, and money-box 2 contains the key that will open money-box 3. In the second test case will be enough to break the money-box 3."
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Final, groups A, B, Day 1",
+     "title": "Titanic",
+     "task_type": "interactive",
+     "problem": "The awful events from 1912 can happen again! With this touthg the young mathematician Drown Waterswallower for a second week dreams that he is under the hull of a ship, turned upside-down and already filled with water. With the air inside his lungs he will not live for long, so every second is precious for him. Drown Waterswallower has mentally divided the rectangular ceiling (i.e. the surface above him) to $N$ x $M$ square areas. Because of the heavy damage the ceiling is very uneven – no two areas are on the same height. With a waterproof torch our hero can light up any square of the ceiling and to determine its height. Drown has some knowledge about physics, so he knows that air could be left only under a square, which is higher than all of its neighbor squares (two squares are neighbors if they have a common side). The squares on the ceiling border have less than four neighbors. Give the poor mathematician a chance to live longer by writing a program named `titanic`, which conducts a series of checks about the height of certain pieces on the ceiling and finds a square such that all of its neighbors are lower. The program has to print a question on the standard output and will receive immediately the answer from the standard input. The program could ask no more than $K$ questions.\n\n## Constraints\n\n$1 \\le N, M \\le 1000; K = 3050$.\n\n**Communication:**\n\n• in the beginning on the standard input $N$ and $M$ are given, separated by a space;\n• printing on the standard output a line `0` $x$ $y$ $(0 \\le x < N, 0 \\le y < M)$, the program will be able to read from the standard input the height of the square with coordinates $x$ and $y$ (a 32-bits signed integer);\n• finding a local maximum in the square with coordinates $x$ and $y$ the program has to print on a single line of the standard output `1` $x$ $y$ and to stop.\n\n## Example dialog\n\n```interaction\n» 3 2\n« 0 0 0\n» 3\n« 0 1 0\n» 4\n« 0 2 0\n» 1\n« 0 0 1\n» 7\n« 0 1 1\n» 6\n« 0 2 1\n» 2\n« 1 0 1\n```\n\n## Grading\n\nIf the program works more than the specified time limit, doesn't give an answer (a line starting with `1` followed by two coordinates), asks more than $K$ questions about heights, gives wrong answer for at least one of the combined tests, or creates run-time problems then you will receive 0 points for the corresponding combination of tests. Otherwise you will receive the full score for tha tests."
+    },
+    {
+     "day": 2,
+     "number": 1,
+     "paper_label": "Final, groups A, B, Day 2",
+     "title": "Special Sequence",
+     "task_type": "batch",
+     "problem": "Consider the positive integers the decimal representation of squares of which contains only the three digits 0, 4, and 9, each of them at least once. Let’s call them “special”. For example, 2120 is a special, because $2120^{2} = 4494400$ and the square contains only the three mentioned digits – “9” (once), “4” (four times), and “0” (twice). 97 is a special number as well: $97^{2} = 9409$. 13 is not a special, because $13^{2} = 169$ (there are three different digits in the square, but “1” and “6” are not allowed). The number 7 is also not special because $7^{2} =49$ and the square does not contain 0.\n\nConsider the sequence of special numbers, sorted in increasing order: {70, 97, 700, 970, 997, 2120, 3148, 7000, 9700, 9970, 9997, 20102, 21200, 31480, 70000, 97000,…}. Write a program `special` to find out the $N$-th member of this sequence. Counting starts at 1.\n\n## Input\n\nOn a single line of the standard input the positive integer $N$ will be given, not greater than 250.\n\n## Output\n\nThe program has to print on a single line of the standard output the $N$-th member of the special sequence.\n\n## Example\n\n### Sample Input 1\n\n```input\n12\n```\n\n### Sample Output 1\n\n```output\n20102\n```"
+    },
+    {
+     "day": 2,
+     "number": 2,
+     "paper_label": "Final, groups A, B, Day 2",
+     "title": "Diamonds",
+     "task_type": "batch",
+     "problem": "The mining company “Dries, fades, blossoms, but gives no fruits” got a concession for development of a diamond deposit – right–angled parallelepiped sized $L \\times M \\times N$ meters. The geological research estimated the diamond carats in each cubic meter of the deposit. To decide how to develop the deposit, the economists and mining engineers consider many possibilities. They need help in quick calculation of the diamond carats obtained in given parts of the deposit. Te parts are parallelepipeds with sides parallel to the sides of the deposit. Write down a program `diamonds` to calculate the carats in the series of parts (not more than `500000`) of the deposit.\n\n## Input\n\nOn the first row of the standard input are given $L$, $M$ and $N\\ ($0 < L, M$, N \\le 100)$ followed by the diamond carats in each cubic meter of the deposit as follows\n\n$C_{1,1,1}, C_{1,1,2}, \\ldots, C_{1,1,L}, C_{1,2,1}, C_{1,2,2}, \\ldots, C_{1,2,L}, \\ldots, C_{1,M,1}, C_{1,M,2}, \\ldots, C_{1,M,L},$\n\n$C_{2,1,1}, C_{2,1,2}, \\ldots, C_{2,1,L}, \\ldots, C_{2,M,1}, C_{2,M,2}, \\ldots, C_{2,M,L}, \\ldots, C_{N,M,1}, C_{N,M,2}, \\ldots, C_{N,M,L}$\n\nwhere $C_{i,j,k} \\le 2000$ carats. On each of the following line of the input are given 6 numbers $x_{1}, y_{1}, z_{1}, x_{2}, y_{2}, z_{2}\\ (0 \\le x_{1} < x_{2} \\le L, 0 \\le y_{1} < y_{2} \\le M, 0 \\le z_{1} < z_{2} \\le N)$ – the coordinates of two opposite vertices of a part of the deposit for witch the total quantity of carats has to be calculated. All data in the problem are natural numbers.\n\n## Output\n\nFor each part of the deposit given in the input the program has to print on separate line of the standard output one number – the quantity of the carats in this part.\n\n## Example\n\n### Sample Input 1\n\n```input\n3 3 2 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18\n0 0 0 3 3 2\n1 0 1 3 2 2\n```\n\n### Sample Output 1\n\n```output\n171\n52\n```"
+    },
+    {
+     "day": 2,
+     "number": 3,
+     "paper_label": "Final, groups A, B, Day 2",
+     "title": "Frogs-mutants",
+     "task_type": "batch",
+     "problem": "The frogs-mutants in the metropolitan region have lost their mind. After years in the garbage, they are looking for better life. The boulevard they are living on is now fully covered with garbage bales. Through the boulevard there are $N$ bales, labeled from left to right with the numbers form 0 to $N - 1$, with positive heights $H_{i}\\ (0 \\le i < N)$. On each of the bales there is a frog, which is very tired and can only make not more than $J_{i}\\ (0 \\le i < N)$ jumps. Every jump is to the nearest bale on the right, which is strictly higher than the current bale (not only to the suburbs, but also going highly over the garbage). A frog which has the strength for at least one more jump after than no more higher bales on the right exist succeeds in going in a better world. This world is so high that we didn’t find so big number for its height and denote this height with –1. Write a program `frogs` to find the maximal height that every frog can reach.\n\n## Input\n\nOn the first line of the standard input is given the number of bales $N\\ (0 < N \\le 10^{6})$. On the second line the $N$ natural numbers $H_{i}\\ (0 < H_{i} \\le 10^{9})$ are given, separated by spaces. The third line contains the $N$ natural numbers $J_{i}\\ (0 < J_{i} < N)$, also separated by spaces.\n\n## Output\n\nOn the single line of the standard output the program has to print $N$ natural numbers – a maximal height which can be reached by the corresponding frog (in order from left to right). Two consecutive numbers have to be separated by a space, not leaving spaces before the firs and after the last number.\n\n## Example 1\n\n### Sample Input 1\n\n```input\n8\n3 1 4 5 6 2 3 8\n1 2 1 3 4 2 1 2\n```\n\n### Sample Output 1\n\n```output\n4 5 5 -1 -1 8 8 -1\n```\n\n## Example 2\n\n### Sample Input 2\n\n```input\n6\n7 8 9 1 2 3\n2 2 2 2 2 2\n```\n\n### Sample Output 2\n\n```output\n9 -1 -1 3 -1 -1\n```"
+    },
+    {
+     "day": 3,
+     "number": 1,
+     "paper_label": "Final, group C, Day 1",
+     "title": "Income",
+     "task_type": "batch",
+     "problem": "After the last census, statisticians found that $n$ persons with annual income $x_{1}, x_{2}, \\ldots, x_{n}$ Euros respectively, worked in town $X$. We say that $p$ persons $(p > 2)$ have *approximately identical* income if the total income of every two of them is bigger than the annual income of each one of the rest ($p$ – 2) persons. Write program `money` which finds the maximal number of persons in town $X$ having *approximately identical* annual income.\n\n## Input\n\nOn the first line of the standard input, the number $n$ of persons in town $X$ is given $($2 < n < 200000$)$. On the second line $n$ integers are given – $x_{1}, x_{2}, \\ldots, x_{n}\\ (2879 < x_{1}, x_{2}, \\ldots, x_{n} < 1000000)$.\n\n## Output\n\nOn a single line of the standard output, the program has to print the maximal number of persons in town $X$ having *approximately identical* annual income. If every three inhabitants of the town $X$ haven’t *approximately identical* annual income, the program has to print `1`.\n\n## Example\n\n### Sample Input 1\n\n```input\n5\n4005 5060 10501 3082 8002\n```\n\n### Sample Output 1\n\n```output\n3\n```"
+    },
+    {
+     "day": 3,
+     "number": 2,
+     "paper_label": "Final, group C, Day 1",
+     "title": "Ship",
+     "task_type": "batch",
+     "problem": "During the last heavy sea battle was used such a large amount of ammunition (cannon-balls, powder kegs, etc.), so that the ship of Captain Hook was tilt to one side and almost sunk. In seeking for a solution to this problem the parrot Roger was the most tricky. The decision was simple. Captain Hook should rearrange the remaining cargo of the ship. The parrot Roger has proposed a new distribution and now all that remains is Captain Hook to start rearranging the particular cargo items as quickly as possible. He may take two items simultaneously, and exchange their places. Since one hand of him is replaced with a hook, the Captain requested the minimal sum of the weights of all items that he has to lift. For this purpose you have to write program `ship`, which calculates the minimal sum of weight for the items that Capitan Hook has to lift in order to satisfy Roger's project.\n\n## Input\n\nFrom the first line of the standard input, the program should read number $N$ of the items. From the second line, it should read $N$ integers: $T_{1}, T_{2}, \\ldots, T_{n}$, where $T_{i}$ is the weight of the $i$-th item. The first item is placed on the zero position at the ship, the second item – on the first position, etc. From the third line of the input, it should read $N$ integers: $P_{1}, P_{2}, \\ldots, P_{n}$, where $P_{i}$ is the new position of the $i$-th item ($P_{i} \\ne P_{j}$ for any $i \\ne j$).\n\n## Output\n\nOn the standard output, the program should print out one integer – the minimal total weight of items that Captain Hook has to lift in order to rearrange them according to Roger's instructions.\n\n## Constraints\n\n$2 \\le N \\le 10000; 1 \\le T_{i} \\le 100000; 0 \\le P_{i} < N$.\n\n## Example\n\n### Sample Input 1\n\n```input\n7\n4 9 2 9 2 1 1\n2 0 1 6 3 4 5\n```\n\n### Sample Output 1\n\n```output\n32\n```"
+    },
+    {
+     "day": 3,
+     "number": 3,
+     "paper_label": "Final, group C, Day 1",
+     "title": "Odd",
+     "task_type": "batch",
+     "problem": "Given is a sequence of $N$ positive integers, $2 < N < 1\\,000\\,000$, $N$ is odd. Each value, except one, appears an even number of times in the sequence. Write a program `odd` that outputs the special value, which appears an odd number of times.\n\n## Input\n\nYour program has to read from a single line of the standard input the value of $N$, followed by the given integers. Each given integer is in a range from 1 through $10^{13}$.\n\n## Output\n\nOn the single line of the standard output the program has to print the searched value.\n\n## Example\n\n### Sample Input 1\n\n```input\n9 3 4 2 4 3 3 3 2 2\n```\n\n### Sample Output 1\n\n```output\n2\n```"
+    },
+    {
+     "day": 4,
+     "number": 1,
+     "paper_label": "Final, group C, Day 2",
+     "title": "Bunny Diet",
+     "task_type": "batch",
+     "problem": "Bunny diet consists of 10g carrots for breakfast, 30g carrots for lunch, and 20g carrots for dinner. Bunny has gathered some carrots and now he wants to prepare his meals (breakfast, lunch, and supper) for the next days. Bunny has three types of carrots differing by their weight which could be 10g, 20g, or 30g. Unfortunately the number of carrots of each type could be different therefore some carrots must be cut. One cut of a 20g carrot turns it into two of 10g and one cut of a 30g carrot turns it into one 20g and one 10g carrot. Bunny wants to know how many days will his supplies last and what is the minimum number of cuts he must make in order to prepare the meals. Write a program `diet` which makes the necessary calculations.\n\n## Input\n\nThe only line of the standard input contains three integers (each of them less than 1000000) denoting the number of carrots of weights 10g, 20g, and 30g.\n\n## Output\n\nOn the only line of the standard output the program has to print two integers denoting the number of days the supplies will last and the minimum number of cuts required for preparing the meals.\n\n## Example 1\n\n### Sample Input 1\n\n```input\n4 7 1\n```\n\n### Sample Output 1\n\n```output\n3 1\n```\n\n## Example 2\n\n### Sample Input 2\n\n```input\n1 3 11\n```\n\n### Sample Output 2\n\n```output\n6 5\n```\n\n## Example 3\n\n### Sample Input 3\n\n```input\n8 3 7\n```\n\n### Sample Output 3\n\n```output\n5 1\n```"
+    },
+    {
+     "day": 4,
+     "number": 2,
+     "paper_label": "Final, group C, Day 2",
+     "title": "Trade",
+     "task_type": "batch",
+     "problem": "Nowhere Other Investment Company (NOI) examined investment possibilities in a region with $N$ cities, numbered from 1 through $N$. Some cities are connected by two-way roads. Starting from any city it is possible to go at any other. Experts identified profits that the company would have in each city of the region. For a city, where the company will have losses, they are marked the corresponding value with a minus sign (–). The experts also estimated \"commercial evaluation\" for each road as an arithmetic mean of the profits for both end cities at the road. They prepared a map of the region and outlined the following peculiarities: Each city is connected with exactly two other cities by two-way roads. No two cities are connected immediately by more than one road. For some magical reason, the number of roads in this region is equal to the number of cities.\n\nUnfortunately, the calculations of profits for each city were lost by a low quality office worker. Only the map with data for commercial evaluations were preserved. Now you must help the company and write program `trade`, which determines profits or losses for each city.\n\n## Input\n\nOn the first line of the standard input the number $N$ of cities is given. Each of the next $N$ lines contains a path, described by three numbers. The first two of them are numbers of cities that are connected with this path, and the third number is the commercial evaluation of the path, presented by a number with a maximum of 2 digits after the decimal point.\n\n## Output\n\nIf your program cannot determine the profit for of the cities, the program should print `impossible` on the standard output. If the program could find an unique solution it should print on the standard output a line with $N$ numbers (each with absolute values less than 100 000) with exactly 2 digits after the decimal point. These numbers correspond to the profits or losses for the cities $1, 2, \\ldots, N$. If there are several possible solutions, the program has to output `too many`.\n\n## Constraints\n\n$3 \\le N \\le 100\\,000$; each commercial evaluation of a path is a decimal fraction, less than 1000 in absolute value.\n\n## Example 1\n\n### Sample Input 1\n\n```input\n3\n2 1 0.8\n1 3 -2\n3 2 1\n```\n\n### Sample Output 1\n\n```output\n-2.20 3.80 -1.80\n```\n\n## Example 2\n\n### Sample Input 2\n\n```input\n4\n1 2 1\n2 3 1\n3 4 1\n4 1 0\n```\n\n### Sample Output 2\n\n```output\nimpossible\n```\n\n**Explanation for Example 1:** In the example each city is linked with each of the two others. The value of the path from 1 to 2 is 0.8, i.e. the first number in the output + the second number in the output divided by 2 has to be equal to 0.8 and really 0.8 = (–2.20 + 3.80) /2. The value of the path from 1 to 3 is –2 = (–1.80 – 2.20) / 2. The value of the road from 2 to 3 is 1 = (3.80 – 1.80) / 2."
+    },
+    {
+     "day": 4,
+     "number": 3,
+     "paper_label": "Final, group C, Day 2",
+     "title": "Metro",
+     "task_type": "batch",
+     "problem": "A century ago, the citizens of Rousse got very angry to the citizens of Sofia. Rousse is the really the second Bulgarian city, that built a tram line – just some years after the tram line in Sofia. The citizens of Rousse prepared everything – rails, contact set, etc. but the line did not started at all because the promised trams was not supplied by Sofia. After some days in Sofia the second part of the first metro-diameter will be open. The strange is that the two parts of the diameter are not even connected. This is a reason for citizens of Rousse to roll on the floor laughing and generate a natural desire – to build a metro line in Rousse too!\n\nThe terrain chosen for building the first metro line in Rousse (presented in orthogonal coordinate system) is very rough – going down and going up with a difference between the highest and lowest point no more than 100 meters. Metro trains could drive on specific declinations only. For 1 unit of horizontal distance, they could climb 1 unit up or to go 1 or 2 units down, in correspondence to the current height.\n\nThe goal is to design the future metro line. It could go on a bridge over the terrain, in a tunnel under the terrain or on the terrain. But the price of the part of the line in each of the three cases is very different. When the line goes trough point with coordinate $x$ which is on a bridge passing $y$ meters over the terrain, the amount of $7y$ has to be added to the price. When the point is in a tunnel passing $y$ meters under the terrain – the amount of $y^{2}$ has to be added. If the point is on the terrain 1 has to be added to the prize. Write a program `metro` to find the heights of the metro line in a way that its prize is minimal.\n\n## Input\n\nOn the first line of the standard input the length $n$ of the line will be give, $n < 1000$. On the next row $n$ positive integers will be given, less than 100 – the height of the terrain for each of the integer coordinates $x = 0, 1, \\ldots, n - 1$\n\n## Output\n\nOn the single line of the standard output the program has to print the minimal sum that will be necessary for building the line.\n\n## Example\n\n### Sample Input 1\n\n```input\n7\n19 16 15 18 20 20 21\n```\n\n### Sample Output 1\n\n```output\n16\n```\n\n## Explanation\n\nFor the example the optimal price of the line will be obtained, for example, when the corresponding heights are:\n\n```text\n18 16 16 17 18 19 20\n```"
+    },
+    {
+     "day": 5,
+     "number": 1,
+     "paper_label": "Final, group D, Day 1",
+     "title": "Ones",
+     "task_type": "batch",
+     "problem": "Write a program `ones` which finds the square of a given integer. The given integer is represented by $n\\ (1 \\le n \\le 1\\,000\\,000)$ ones in the decimal number base.\n\nThe only line of the standard input contains the value of $n$.\n\nOn the only line of the standard output, the result as an exact integer is printed.\n\n## Examples\n\n### Sample Input 1\n\n```input\n2\n```\n\n### Sample Output 1\n\n```output\n121\n```\n\n### Sample Input 2\n\n```input\n9\n```\n\n### Sample Output 2\n\n```output\n12345678987654321\n```"
+    },
+    {
+     "day": 5,
+     "number": 2,
+     "paper_label": "Final, group D, Day 1",
+     "title": "Clock",
+     "task_type": "batch",
+     "problem": "We are looking at a clock, which hands show hours and minutes. At a moment, the exact time is $h$ hours and $m$ minutes. Write program `clock` that finds how many full minutes will pass to the nearest moment, when both hands will stand one over another.\n\nThe program reads by the standard input values of $h$ and $m$, separated by space. The value of $h$ is an integer from 0 thru 11, and the value of $m$ is an integer from 0 thru 59.\n\nThe program has to write on the standard output an integer, equal to the number of full minutes, which will pass to the nearest moment, when both hands will stand one over another.\n\n## Examples\n\n### Sample Input 1\n\n```input\n0 0\n```\n\n### Sample Output 1\n\n```output\n0\n```\n\n### Sample Input 2\n\n```input\n1 1\n```\n\n### Sample Output 2\n\n```output\n4\n```\n\n### Sample Input 3\n\n```input\n3 16\n```\n\n### Sample Output 3\n\n```output\n0\n```\n\n### Sample Input 4\n\n```input\n3 18\n```\n\n### Sample Output 4\n\n```output\n63\n```"
+    },
+    {
+     "day": 5,
+     "number": 3,
+     "paper_label": "Final, group D, Day 1",
+     "title": "The Smallest Product",
+     "task_type": "batch",
+     "problem": "Given is a sequence of `N` integers. Write program `product` that finds the smallest product, obtained by multiplying first digits of `M` consecutive numbers.\n\n## Input\n\nFrom the first row of the standard input should be entered a whole number `N` – the count of the given integers. From the second row of the standard input should be entered a whole number `M` – the count of the consecutively placed integers, which first digits take part in the requested product. From each of the next `N` rows should be entered an integer of the given sequence.\n\n## Output\n\nOn the standard output must be displayed one integer – the requested value of the product.\n\n## Constraints\n\n$0 < M < N < 50$\n\n$0 < M < 18$\n\nThe integers of the given sequence have values from 10 thru $1\\,000\\,000$.\n\n## Example\n\n### Sample Input 1\n\n```input\n6\n3\n345\n67\n2221\n2346\n23\n15673\n```\n\n### Sample Output 1\n\n```output\n4\n```"
+    },
+    {
+     "day": 6,
+     "number": 1,
+     "paper_label": "Final, group D, Day 2",
+     "title": "Soil",
+     "task_type": "batch",
+     "problem": "Building company must start digging for several building's foundations. The buildings are numbered from 1 to `n`. The company disposes of limited number of dumpers for transport of soil, that’s why it is necessary technological organization. It is decided to order buildings in an increasing sequence depending on the quantity of soil that must be transported. Calculating quantity of soil for transportation the company takes into account only whole numbers of cubic meters. If there are several buildings with equal quantity of soil for transportation, they must be arranged according to the building's number in an ascending order.\n\nFor every foundation, there must be stairs in it. Stairs are formed by the soil with the purpose to ensure going down. That’s why the transportation of soil must be made twice. At the first phase must be moved out the soil without those necessary for the stairs. At the second phase must be moved out that part of the soil that forms the stairs. Each foundation has a form of a regular parallelepiped with sizes: height `h` m and faces on a rectangular base – `a` and `b` m. It is known that steps are placed on the shorter wall of the foundation. There are `k` steps for every stairs. The width of one step is `l` cm, and its length is `m` cm. The length is measured along the adjacent wall, while the width is perpendicular to this wall. The steps are counted starting from the top ground level; i.e. by the first step we go down as much as step's height is. From the last step we go down on the bottom of the foundation. All steps have the same height.\n\nWrite program `soil` that arranges the buildings according to the quantity of soil in cubic meters (m$^{3}$) for transportation at the first phase. You have to take into account only calculated whole numbers of cubic meters.\n\n## Input\n\nFrom the first row of the standard input one number is entered – the count of buildings `n`. Data for each building are placed on the next 3 rows. From the first of these rows, 3 real numbers are entered: `h`, `a`, `b` – sizes of the foundation. From the second of these rows, 2 numbers are entered: `l` and `m` – sizes of a step in cm. From the third of these rows, the count `k` of steps is entered. All real numbers have no more than two decimal digits after the decimal point.\n\n## Output\n\nOn the only row of the standard output, the calculated order of buildings has to be printed. Every two numbers are separated with one space.\n\n## Constraints\n\n• `2 ≤ n ≤ 20, 2 ≤ k ≤ 50`\n• `0 ≤ a, b, h, l ≤ 1150`\n• `0 ≤ m ≤ a, 0 ≤ m ≤ b`\n\n## Example\n\n### Sample Input 1\n\n```input\n2\n15.01 23.00 39.50\n4 9\n10\n4.26 18.18 24.50\n3 15\n5\n```\n\n### Sample Output 1\n\n```output\n2 1\n```"
+    },
+    {
+     "day": 6,
+     "number": 2,
+     "paper_label": "Final, group D, Day 2",
+     "title": "Pig Farm",
+     "task_type": "batch",
+     "problem": "During some period of time, in the pig farm at Butcher village will be delivered $n\\ ($1 < n < 100$)$ small piglets to fatten them up.\n\nJust delivered, each piglet weigths about 0 kilograms, but after $i$ days it is growing to $i^{2}$ $(= i \\cdot i)$ kilograms.\n\nAt the first line of input, your program `pigfarm` will receive $n$, and on the next row – $n$ integers: days when there was a delivery. The last line of input contains another $n$ integer: days when one of the pigs should be taken to the butchery.\n\nThere will be no days with both delivery and butchering, and also, before each butchering day, there would be enough pigs delivered to the farm. Days are integer numbers smaller than 365.\n\nYour program should print out the maximal meat production possible.\n\n## Example\n\n### Sample Input 1\n\n```input\n4\n10 6 1 4\n5 9 8 13\n```\n\n### Sample Output 1\n\n```output\n78\n```\n\nExplanation: 78 kilograms pig meat can be made if:\n\n```text\nPig delivered at day:   Is butchered at day:   For kilograms:\n 1                       9                     64\n 4                       5                      1\n 6                       8                      4\n10                      13                      9\n```\n\nIt is not possible to select pigs to be butchered in different order and receiving more meat."
+    },
+    {
+     "day": 6,
+     "number": 3,
+     "paper_label": "Final, group D, Day 2",
+     "title": "Bouquet",
+     "task_type": "batch",
+     "problem": "Some roses were delivered to florist’s shop. The flowers were for making bouquets. If for each bouquet the florist uses $n$, $m$, $k$ or $l$ roses, there always will be an extra rose. If the florist makes bouquets of $p$ roses, all the roses will be used. Write a program `bouquet`, which finds the minimal possible number of roses that are delivered.\n\n## Input\n\nFrom the first row of the standard input are read four integers: $n$, $m$, $k$ and $l$, separated with a space. From the second row of the input are read one integer: $p$.\n\n## Output\n\nOn a row in the standard output is written an integer, equal to the required minimal number of roses.\n\n## Constraints\n\n```text\n1< n, m, k, l, p < 10 000\n```\n\n## Example\n\n### Sample Input 1\n\n```input\n3 4 5 6\n7\n```\n\n### Sample Output 1\n\n```output\n301\n```"
+    },
+    {
+     "day": 7,
+     "number": 1,
+     "paper_label": "Final, group E, Day 1",
+     "title": "Zoo",
+     "task_type": "batch",
+     "problem": "There is a celebration at the Zoo. There are a lot of performances, each with given beginning (hour-minutes) and duration. Write a program `zoo` which determines the time of the last end of a performance.\n\n## Input\n\nThe number of performances $N\\ ($1 < N < 11$)$ is written on the first line of the standard input. Each of the following $N$ lines contains three numbers about the corresponding performance – the hour of the time of the beginning, the minute of the time of the beginning, the duration in minutes of that performance.\n\n## Output\n\nThe time of the last end of a performance should be written to the standard output as two numbers, representing the hour and the minutes, respectively.\n\n## Example\n\n### Sample Input 1\n\n```input\n4\n12 15 120\n13 20 25\n11 25 230\n14 10 45\n```\n\n### Sample Output 1\n\n```output\n15 15\n```"
+    },
+    {
+     "day": 7,
+     "number": 2,
+     "paper_label": "Final, group E, Day 1",
+     "title": "Unique Number",
+     "task_type": "batch",
+     "problem": "Let us call a number “unique”, if all its digits are pairwise different. Write a program `unique`, which determines the count of the unique numbers in a given interval $[m, n]$ $(0 \\le m < n \\le 10\\,000\\,000)$.\n\n## Input\n\nThe numbers $m$ and $n$ are given on the only line of the standard input.\n\n## Output\n\nOutput the result on the single line of the standard output.\n\n## Example\n\n### Sample Input 1\n\n```input\n97 104\n```\n\n### Sample Output 1\n\n```output\n5\n```"
+    },
+    {
+     "day": 7,
+     "number": 3,
+     "paper_label": "Final, group E, Day 1",
+     "title": "Awards Podium",
+     "task_type": "batch",
+     "problem": "There are $k$ rectangular sheets, numbered from 1 to $k$. One should choose one of the sheets from which the awards podium with $n$ steps could be obtained by deleting the smallest amount of material. The podium has symmetric shape as it is shown in the figure. The base of the podium is on the longer side of the rectangle, while the podium height is equal to the length of the shorter side of the rectangular sheet. The steps are of equal height, and its width is given.\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/bgoi-2009-7-3-fig1.png\n\nWrite a program `win`, which finds the sheet number which is suitable for awards podium cutting such that the waste is as small as possible. The program should output the area of the waste in squared centimeters, too. If there are more than one appropriate sheet, output the numbers of all of them ordered by their numbers. Example: in the figure $n = 3, m = 2$ cm, $a = 16$ cm, $b = 9$ cm. In this case the waste is 72 cm$^{2}$.\n\n## Input\n\nThe number of the sheets $k$ is written on the first line of the standard input. On the second line the numbers $n$ and $m$ are given. Each of the following $k$ lines contains two positive integers – the lengths $a$ and $b$ of the successive rectangular sheet.\n\n## Output\n\nOutput on the first line of the standard output the sheet number from which the awards podium could be cut with the smallest waste. If there are a couple of possible sheets output their numbers separated by spaces. The second line ot the standard output have to contain the amount of the minimum waste in squared centimeters.\n\n## Constraints\n\n$1 \\le k \\le 20$, $1 \\le n \\le 20$, $1 < m \\le a$, $1 < m \\le b$, $0 < a \\le 1000\\,000$, $0 < b \\le 1000\\,000$. The length of the shorter side of the sheet is multiple of $n$. It is possible to obtain the desired awards podium from each of the given sheets.\n\n## Example\n\n### Sample Input 1\n\n```input\n3\n3 2\n70 60\n24 59\n16 9\n```\n\n### Sample Output 1\n\n```output\n3\n72\n```"
+    },
+    {
+     "day": 8,
+     "number": 1,
+     "paper_label": "Final, group E, Day 2",
+     "title": "Swimming Pool",
+     "task_type": "batch",
+     "problem": "In a modern residential complex, the builders made a pool and had to face all its four walls with tiles. A specialized brigade in tiling has been employed to do the work. The builders and the brigade agreed the payment is for a line of glued tiles.\n\nAn accountant was engaged to track the work of the brigade. He reported each new row of tiles. He made it in a strange way. Each time, he wrote down how many rows are glued on each wall of the pool. So after the first row was glued, he wrote: 1 0 0 0, with meaning that there are 1 row of tiles on the first wall, and 0 on the second, on the third, and on the fourth wall. After the brigade glued the next row on the third wall of the pool, the accountant wrote 1 0 1 0. Since the brigade glued tiles randomly, the following sequence appeared in accountant's book:\n\n```text\n1 0 0 0\n1 0 1 0\n2 0 1 0\n2 1 1 0\n2 1 1 1\n2 1 1 2\n3 1 1 2\n```\n\nIn order to arrange the payments, the accountant gave his records to the builders’ company. The company officer, without knowing what was reported, summed up all the numbers gathered from the record: 1+0+0+0+1+0+1+0+2+0+1+0+2+1+1+0+2+1+1+1+2+1+1+2+3+1+1+2=28. After accountant's records were destroyed, it became clear that the number of rows of glued tiles is not so great, but significantly less (in the above example, there are 7 rows). It was necessary to find the actual number of rows in order to pay the correct amount of money.\n\nWrite program `pool` that on a given calculated sum by the accountant determines the actual number of rows of tiles. For the above obtained sum S, it is known only that it is calculated as is described above, but it is not known in what order the rows of tiles were glued.\n\n## Input\n\nFrom the first line of the standard input, the program should read a single integer S – the sum, calculated by the accountant.\n\n## Output\n\nOn the standard output, the program should output a single integer – the actual number of glued rows.\n\n## Constraints\n\n$1 \\le S < 1\\,000\\,000\\,000$\n\n## Example\n\n### Sample Input 1\n\n```input\n15\n```\n\n### Sample Output 1\n\n```output\n5\n```\n\n## Explanation\n\nThe number 15 can be obtained from the sequence\n\n```text\n0 1 0 0\n1 1 0 0\n1 1 1 0\n1 1 1 1\n1 1 1 2\n```\n\nThis means that 5 rows of tiles are glued.\n\nOther records of 0's and 1's possibly exist, so that they could give the same result."
+    },
+    {
+     "day": 8,
+     "number": 2,
+     "paper_label": "Final, group E, Day 2",
+     "title": "Transport",
+     "task_type": "batch",
+     "problem": "There are $n$ distinct cargo items to be transported from the port of Ruse to the port of Vidin. On each course, the transporting ship can carry up to $m$ tones. The cargo items are numbered and there is information about their weight in tones. The items are inseparable. Write program `transport` which calculates the least number of courses for transportation of the cargo in a sequence of items' numbering.\n\n## Input\n\nOn the first line of the standard input there is an integer $n$ – the number of items. On the second line there are $n$ integers: the weights in tones of the items, separated by spaces. On the third line there is an integer $m$ – the load capacity of the ship.\n\n## Output\n\nOn the single line of the standard output, the program should output one integer – the requested count of ship's courses for transportation.\n\n## Constraints\n\n`0 < n < 1000; 0 < m < 10 000 000 000;`\n\n0 < weight of any packet in tones < 1 000 000 000\n\n## Examples\n\n### Sample Input 1\n\n```input\n3\n20 35 10\n50\n```\n\n### Sample Output 1\n\n```output\n2\n```\n\n### Sample Input 2\n\n```input\n5\n25 36 78 22 90\n100\n```\n\n### Sample Output 2\n\n```output\n3\n```"
+    },
+    {
+     "day": 8,
+     "number": 3,
+     "paper_label": "Final, group E, Day 2",
+     "title": "Chocolate",
+     "task_type": "batch",
+     "problem": "Ivan has got a chocolate of size $M$ by $N$ blocks. The chocolate bar has to be cut by a straight line into two parts consisting of whole blocks. Write a program `cut`, which computes the minimum possible difference between the numbers of blocks in both pieces of chocolate.\n\n## Input\n\nOn the single line of the standard input, the two numbers $M$ and $N$ are given – positive integers not exceeding 100.\n\n## Output\n\nThe program has to output the result as an integer on the single line of the standard output.\n\n## Example\n\n### Sample Input 1\n\n```input\n5 8\n```\n\n### Sample Output 1\n\n```output\n0\n```"
+    }
+   ]
+  },
+  {
+   "year": 2010,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "National team selection, contest 1",
+     "title": "Transformations",
+     "task_type": "batch",
+     "problem": "A transformation of an integer $n$ is applying one of the following operations:\n\n• 1) $n = n + 1$\n• 2) $n = n + 2$\n• 3) $n = n * 2$\n\nWrite program **transform** that for given $n$ and $m$, determines the length of the shortest sequence of transformations starting from $n$ and ending at $m$.\n\n## Input\n\nOn the only line of the standard input two non-negative integers – $n$ and $m$, separated by a space, will be given.\n\n## Output\n\nOn the only line of the standard output the minimum number of transformations that transform $n$ into $m$, should be printed out.\n\n## Constraints\n\n$0 \\le n \\le m \\le 10^{15}$, $n$ and $m$ are integers.\n\n**Partial credit:** In 30% of the test cases, $m \\le 10^{6}$.\n\n## Examples\n\n### Sample Input 1\n\n```input\n5 13\n```\n\n### Sample Output 1\n\n```output\n3\n```\n\n### Explanation\n\nExecute operation 3, then operation 2, and finally operation 1. The resulting sequence of values of $n$ is 5, 10, 12, 13. Another possibility is operation 1, then 3 and then again 1. The sequence of values is then 5, 6, 12, 13.\n\n### Sample Input 2\n\n```input\n1 7\n```\n\n### Sample Output 2\n\n```output\n3\n```\n\n### Explanation\n\nExecute operation 2 three times. The resulting values of $n$ are consequently 1, 3, 5 and 7. We could also execute operations 2, 3 and 1, obtaining the sequence of values 1, 3, 6, 7.\n\n### Sample Input 3\n\n```input\n5 16\n```\n\n### Sample Output 3\n\n```output\n3\n```\n\n### Explanation\n\nExecute operation 1, then 2, and finally 3. The values of $n$ are 5, 6, 8 and 16. The same result can be obtained from operations 2, 3 and 2. The sequence of values is then 5, 7, 14, 16.\n\n### Sample Input 4\n\n```input\n0 0\n```\n\n### Sample Output 4\n\n```output\n0\n```\n\n### Explanation\n\nIt is not necessary to do any transformations."
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "National team selection, contest 1",
+     "title": "Compression",
+     "task_type": "batch",
+     "problem": "Write program **compression** that compresses and decompresses a lot of text. To be more precise, you have to create a sequence of bits, which is as short as possible. After that you will have to restore the original text using this sequence. Each of the given texts has some special properties:\n\n• all the symbols are small Latin letters that are randomly shuffled;\n• text’s length L $(10^{3} \\le L \\le 10^{6})$ is divisible by 100;\n• there are letters that can occur much more often than others, but each letter occurs no more than L/2 times.\n\n**Input and output:**\n\nOn the first line of the standard input is given a command, denoting the operation which your program has to do.\n\nCommand “compress” means that you have to read the file “compression.in” and then to create the file “compression.cmp” consisting of only symbols ‘0’ and ‘1’.\n\nCommand “decompress” means that you have to read the file “compression.cmp” (which has been created at your previous program’s execution) and then to create the file “compression.out”.\n\nAll the files are interpreted as text files.\n\n## Scoring\n\nIf the content of the files “compression.in” and “compression.out” differs after your program has been asked to compress and decompress a file, then you will receive 0 points for the corresponding test. If your program finishes correctly, you will receive $10 * [\\min(best/your, 1)]^{3}$ points, where *your* corresponds to the number of symbols in the file you have compressed and *best* is the minimum number of symbols in a file compressed by the program of a contestant or the author.\n\n## Example\n\n(*with violation of the minimal length rule*):\n\n```text\nInput              adccaababba\ncompression.cmp    10000001000001100001100001010010000001101101011\ncompression.out    adccaababba\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "National team selection, contest 1",
+     "title": "Runes",
+     "task_type": "batch",
+     "problem": "After the unsuccessful attempt to overthrow the management of the Faculty of Magic Arts, Pesho the Penguin decides to move his activities at the Magic Government University (MGU). After a long-time survey, he reaches the conclusion that he has to do a lot of hard work to become an associate professor of the Magic arts. That is to make a study about exactly definite runes in some ancient texts. That is why he thinks of a super cool way of defining whether a given text is interesting or nor for him. He wants to know if the rune can be met in each text and if so, to find the index of its first appearance. Write program **runes** that helps him to win the professor position.\n\n## Input data\n\nThe text to be analyzed is written on the **first line** of the standard input. It consists of only **upper case Latin letters.** There is integer $T$ on the second line of the standard input – the number of the different runes. On each of the following T lines there is one rune at a line, written with **upper case Latin letters.**\n\n## Output data\n\n$T$ lines and on each line – **“-1”** in case the rune is not in the text or the index of the first appearance. The text indexing starts with **0**.\n\n## Constraints\n\n• 0 < Text length ≤ 100000\n• $0 < T \\le 100000$\n• 0 < Rune length ≤ 100\n\n## Example\n\n### Sample Input 1\n\n```input\nALABALA\n5\nLA\nALA\nB\nL\nC\n```\n\n### Sample Output 1\n\n```output\n1\n0\n3\n1\n-1\n```\n\nExplanation of the output: The rune „LA” is found on positions 1 and 5, the earlier of both positions is 1, and we return 1 as a result of this rune. The rune „C” does not meet in the text – the result is `-1`."
+    }
+   ]
+  }
+ ]
+}
