@@ -933,6 +933,286 @@
    ]
   },
   {
+   "year": 2020,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Division 1",
+     "title": "No Thanks!",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "In the card game “No Thanks,” the deck of cards consists of $36$ cards numbered $1$–$36$, and players collect cards to their score pile as the game is played. A player’s final score is the sum of the numbers on their collected cards, with one exception: if a player has collected any cards with two or more consecutive numbers, only the smallest number of that group counts toward the score.\n\nYour job is to compute the score for a single player’s pile of cards, though here we allow play with a deck much larger than $36$ cards.\n\n## Input\n\nThe first line contains one integer, $n$, representing the number of cards collected. The second line contains $n$ integers representing the numbers on the collected cards. You may assume that $1 \\le n \\le 90\\,000$, all card values are in the range $1 \\ldots 90\\,000$ inclusive, and no card value is repeated.\n\n## Output\n\nOutput a single line containing the score for the given set of cards.\n\n### Sample Input 1\n\n```input\n5\n1 7 5 3 4\n```\n\n### Sample Output 1\n\n```output\n11\n```\n\n### Sample Input 2\n\n```input\n6\n2 1 3 8 4 5\n```\n\n### Sample Output 2\n\n```output\n9\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Division 1",
+     "title": "Exam Manipulation",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "A group of students is taking a True/False exam. Each question is worth one point. You, as their teacher, want to make your students look as good as possible—so you cheat! (I know, you would never actually do that.) To cheat, you manipulate the answer key so that the lowest score in the class is as high as possible.\n\nWhat is the best possible lowest score you can achieve?\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 1{,}000$) and $k$ ($1 \\le k \\le 10$), where $n$ is the number of students, and $k$ is the number of True/False questions on the exam.\n\nEach of the next $n$ lines contains a string of length $k$, consisting only of upper-case ‘`T`’ and upper-case ‘`F`’. This string represents the answers that a student submitted, in the order the questions were given.\n\n## Output\n\nOutput, on a single line, the best possible lowest score in the class.\n\n### Sample Input 1\n\n```input\n5 4\nTFTF\nTFFF\nTFTT\nTFFT\nTFTF\n```\n\n### Sample Output 1\n\n```output\n2\n```\n\n### Sample Input 2\n\n```input\n3 5\nTFTFT\nTFTFT\nTFTFT\n```\n\n### Sample Output 2\n\n```output\n5\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Division 1",
+     "title": "Painted Corridors",
+     "task_type": "batch",
+     "time_limit": "5 seconds",
+     "problem": "The Institute of Colorfully Painted Corridors is planning the construction of a new building. The building has numerous junctions, and corridors that each connect a pair of junctions. The corridors will be painted by amazing new painting robots that drive along the corridors and paint all the walls as they go. The architect has specified the colors of some of the corridors, which may be red, orange, yellow, green, blue, or purple. However, there is only a budget for three painting robots, so there will be a single robot for each primary color (red, yellow, or blue). In addition, these robots are the cheapest possible version, and cannot turn their paint sprayer off (though they can go as fast or as slow as desired with no problems; they can even stop moving entirely).\n\nIf a corridor needs to be painted a secondary color (orange, green, or purple), in order for the paints to mix properly, the two robots with the appropriate primary colors must travel down the corridor in the same direction at the same time to create the correct color. The color mixing rules are: $\\mathit{orange} = \\mathit{red} + \\mathit{yellow}$, $\\mathit{green} = \\mathit{yellow} + \\mathit{blue}$, and $\\mathit{purple} = \\mathit{red} + \\mathit{blue}$. A corridor that is unspecified in the plan may be painted any color, or left unpainted.\n\nCorridors may be painted multiple times, provided that each time they are painted with the correct color. Corridors with no specified color can be painted multiple times with different colors. All corridors can be travelled along in both directions. The robots may end up at any junctions after painting all the corridors.\n\nGiven the architect’s design, is it possible for the painting robots to paint the corridors the desired colors?\n\n## Input\n\nThe first line of input contains five integers, $n$ ($2 \\le n \\le 100$), $m$ ($1 \\le m \\le \\frac{n \\cdot (n-1)}{2}$), $r$, $b$ and $y$ ($1 \\le r, b, y \\le n$), where $n$ is the number of junctions, $m$ is the number of corridors, and $r$, $b$ and $y$ are the initial junctions of the red, blue, and yellow painting robots respectively. Junctions are numbered $1$ through $n$. Each of the next $m$ lines contains two integers $i$, $j$ ($1 \\le i < j \\le n$), and a single character $c$ which is one of `R`, `O`, `Y`, `G`, `B`, `P`, `X`. The integers $i$, $j$ indicate that there is a corridor between junction $i$ and junction $j$, with $c$ indicating the desired color. (`R`, `O`, `Y`, `G`, `B`, `P`, `X`, corresponding to Red, Orange, Yellow, Green, Blue, Purple, and Unspecified, respectively.) There is at most one corridor between each pair of junctions.\n\n## Output\n\nOutput a single integer, $1$ if it is possible to paint the corridors as described and $0$ otherwise.\n\n### Sample Input 1\n\n```input\n6 5 1 2 5\n1 3 X\n2 3 X\n3 4 P\n4 5 X\n4 6 Y\n```\n\n### Sample Output 1\n\n```output\n1\n```\n\n### Sample Input 2\n\n```input\n6 5 1 2 5\n1 3 X\n2 3 X\n3 4 O\n4 5 X\n4 6 Y\n```\n\n### Sample Output 2\n\n```output\n0\n```\n\n### Sample Input 3\n\n```input\n6 5 1 2 5\n1 3 X\n2 3 X\n3 4 P\n4 5 X\n4 6 G\n```\n\n### Sample Output 3\n\n```output\n1\n```"
+    },
+    {
+     "day": 1,
+     "number": 4,
+     "paper_label": "Division 1",
+     "title": "Basic Basis",
+     "task_type": "batch",
+     "time_limit": "2 seconds",
+     "problem": "You are given a sequence of $n$ bit strings $b_1, b_2, \\ldots, b_n$, each with $k \\times 4$ bits.\n\nYou are also given another sequence of $m$ bit strings $a_1, a_2, \\ldots, a_m$, each also with $k \\times 4$ bits.\n\nLet $f(x)$ denote the minimum index $i$ such that it is possible to take a non-empty subset of $b_1, b_2, \\ldots, b_i$, XOR them all together, and get $x$. If there is no such index, $f(x) = -1$.\n\nPrint the values $f(a_1), f(a_2), \\ldots, f(a_m)$.\n\n## Input\n\nThe first line of input contains three integers $n$ ($1 \\le n \\le 1{,}000$), $m$ ($1 \\le m \\le 1{,}000$) and $k$ ($1 \\le k \\le 40$), where $n$ is the length of sequence $b$, $m$ is the length of sequence $a$, and the elements of both sequences are bit strings with $k \\times 4$ bits.\n\nEach of the next $n$ lines contains a hexadecimal representation of $b_i$ as a string of length $k$. The strings consist only of hexadecimal digits (‘`0`’–‘`9`’ and ‘`a`’–‘`f`’).\n\nThen, each of the next $m$ lines contains a hexadecimal representation of $a_i$ in the same format as above.\n\n## Output\n\nOutput $m$ lines with a single integer on each line, where the integer on the $i$th line is $f(a_i)$.\n\n### Sample Input 1\n\n```input\n3 5 2\n02\ne1\nfa\n02\ne3\n1b\ne1\nff\n```\n\n### Sample Output 1\n\n```output\n1\n2\n3\n2\n-1\n```\n\n### Sample Input 2\n\n```input\n5 6 2\n01\n02\n04\n08\n10\n01\n02\n03\n04\n05\n64\n```\n\n### Sample Output 2\n\n```output\n1\n2\n2\n3\n3\n-1\n```"
+    },
+    {
+     "day": 1,
+     "number": 5,
+     "paper_label": "Division 1",
+     "title": "Bitonic Ordering",
+     "task_type": "batch",
+     "time_limit": "2 seconds",
+     "problem": "Noah suggests the following card game: You are given a deck of cards, each with a distinct positive integer value written on it. The cards are shuffled and placed in a row. Your objective is to arrange the cards in the row so that the values are monotonically increasing initially, and then monotonically decreasing for the remainder of the sequence.\n\nThe only move that is allowed is that two neighboring cards may swap positions. Cards may only swap positions if they are adjacent to each other.\n\nNote that in the final ordered sequence, the initial increasing portion of the sequence may be empty (such that the whole sequence is in descending order). Likewise it is allowed for the decreasing portion of the sequence to be empty.\n\nWhat is the fewest number of moves needed to get the cards arranged in the proper order?\n\n## Input\n\nThe first line of input contains a single integer $n$ ($1 \\le n \\le 3 \\cdot 10^{5}$), which is the number of cards.\n\nEach of the next $n$ lines contains a single integer $c$ ($1 \\le c \\le 10^{9}$). These are the cards, in their initial order. They will all be distinct.\n\n## Output\n\nOutput a single integer, which is the fewest number of moves needed to arrange the cards as specified.\n\n### Sample Input 1\n\n```input\n8\n7\n4\n8\n10\n1\n2\n6\n9\n```\n\n### Sample Output 1\n\n```output\n7\n```"
+    },
+    {
+     "day": 1,
+     "number": 6,
+     "paper_label": "Division 1",
+     "title": "Derangement Rotations",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "A *Derangement* is a permutation $p$ of $1, 2, \\ldots, n$ where $p_i \\ne i$ for all $i$ from $1$ to $n$.\n\nA *rotation* of a sequence $a_1, a_2, \\ldots, a_n$ with offset $k$ ($1 \\le k \\le n$) is equal to the sequence $a_k, a_{k+1}, \\ldots, a_n, a_1, a_2, \\ldots, a_{k-1}$. A sequence of length $n$ has at most $n$ distinct rotations.\n\nGiven a derangement $D$, let $f(D)$ denote the number of distinct rotations of $D$ that are also derangements. For example, $f([2, 1]) = 1$, $f([3, 1, 2]) = 2$.\n\nGiven $n$ and a prime number $p$, count the number of derangements $D$ of $1, 2, \\ldots, n$ such that $f(D) = n - 2$, modulo $p$.\n\n## Input\n\nThe single line of input contains two integers $n$ ($3 \\le n \\le 10^6$) and $p$ ($10^8 \\le p \\le 10^9 + 7$), where $n$ is a permutation size, and $p$ is a prime number.\n\n## Output\n\nOutput a single integer, which is the number of derangements $D$ of size $n$ with $f(D) = n - 2$, modulo $p$.\n\n### Sample Input 1\n\n```input\n3 1000000007\n```\n\n### Sample Output 1\n\n```output\n0\n```\n\n### Sample Input 2\n\n```input\n6 999999937\n```\n\n### Sample Output 2\n\n```output\n20\n```"
+    },
+    {
+     "day": 1,
+     "number": 7,
+     "paper_label": "Division 1",
+     "title": "Ant Typing",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "Consider a configurable keyboard where keys can be moved about. An ant is walking on the top row of this keyboard and needs to type a numeric string. The ant starts on the leftmost key of the top row, which contains $9$ keys, some permutation of the digits from $1$ to $9$. On a given second, the ant can perform one of three operations:\n\n• 1. Stay on that key. The digit corresponding to that key will be entered.\n• 2. Move one key to the left. This can only happen if the ant is not on the leftmost key.\n• 3. Move one key to the right. This can only happen if the ant is not on the rightmost key.\n\nCompute the minimum number of seconds needed for the ant to type out the given numeric string, over all possible numeric key permutations.\n\n## Input\n\nThe single line of input contains a single string $s$ ($1 \\le |s| \\le 10^{5}$) consisting only of numeric digit characters from $1$ to $9$. This is the numeric string that the ant needs to type.\n\n## Output\n\nOutput a single integer, which is the minimum number of seconds needed for the ant to type out the given numeric string, over all possible numeric key permutations.\n\n### Sample Input 1\n\n```input\n78432579\n```\n\n### Sample Output 1\n\n```output\n20\n```"
+    },
+    {
+     "day": 1,
+     "number": 8,
+     "paper_label": "Division 1",
+     "title": "Dominating Duos",
+     "task_type": "batch",
+     "time_limit": "4 seconds",
+     "problem": "A group of people are standing in a line. Each person has a distinct height. You would like to count the number of unordered pairs of people in the line such that they are taller than everyone in between them in the line.\n\nMore formally, let $d$ be a sequence of the heights of the people in order from left to right. We want to count the number of pairs of indices $i$ and $j$ with $i < j$ such that for all $k$ with $i < k < j$, $d_i > d_k$ and $d_j > d_k$. Note that if $j = i + 1$ (*i.e.*, there are no $k$’s between $i$ and $j$), it is trivially true.\n\n## Input\n\nThe first line of input contains an integer $n$ ($2 \\le n \\le 10^{6}$), which is the number of people.\n\nEach of the next $n$ lines contains a single integer $d_i$ ($1 \\le d_i \\le n$). These are the heights of the people in the group, in the order in which they’re standing. The sequence is guaranteed to be a permutation of the integers $1$ through $n$.\n\n## Output\n\nOutput a single integer, which is the number of pairs of people who are taller than everyone between them.\n\n### Sample Input 1\n\n```input\n3\n2\n1\n3\n```\n\n### Sample Output 1\n\n```output\n3\n```\n\n### Sample Input 2\n\n```input\n6\n1\n3\n2\n6\n4\n5\n```\n\n### Sample Output 2\n\n```output\n7\n```"
+    },
+    {
+     "day": 1,
+     "number": 9,
+     "paper_label": "Division 1",
+     "title": "TripTik",
+     "task_type": "batch",
+     "time_limit": "9 seconds",
+     "problem": "Have you ever been on a long road journey? AAA (the American Automobile Association) has a tool for long road trips. It’s called a TripTik, and it follows the highways, showing points of interest.\n\nYou are building a TripTik app, which allows users to see what’s on their route. It models a highway as a straight line, and points of interest as points along that line. All points have an integer coordinate as well as a unique integral weight. Your app provides a viewport, which can scale in and out. Also, to prevent the display from becoming too cluttered, only a small number of the points with the highest weights are shown. The initial viewport is centered at $0.0$, and shows from $-1.0$ to $1.0$ on the line.\n\nThere are three valid operations for changing your viewport:\n\n• 1. **Zoom out**: double the dimensions of your viewport while keeping the center the same; this can *always* be done regardless of the current dimensions of the viewport.\n• 2. **Zoom in**: halve the dimensions of your viewport while keeping the center the same; this can *always* be done regardless of the current dimensions of the viewport.\n• 3. **Recenter**: change the center of your viewport to be equal to a point of interest visible in your viewport (including the boundary).\n\nThere is an important caveat: Your TripTik app will not render all points of interest in a given viewport; instead, it will only render a certain number of points in the viewport with the highest weights. The remaining points with lower weight are not visible, and therefore are not valid targets for the recenter operation.\n\nFor each point of interest, determine the minimum number of operations needed to go from the starting viewport to a viewport where that point of interest is centered and visible. Consider each point of interest independently.\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 10^{5}$) and $k$ ($1 \\le k \\le 4$), where $n$ is the number of points, and $k$ is the maximum number of points visible in the viewport.\n\nEach of the next $n$ lines contains a single integer $x$ ($|x| \\le 10^{8}, x \\neq 0$). These are the points of interest. The weight of each point is equal to its position in the list, with lower weights earlier in the list. All points will be distinct.\n\n## Output\n\nOutput $n$ lines, each with a single integer, indicating the minimum number of operations necessary to get from the starting viewport to a viewport which is centered on the corresponding input point and can see that point. Output $-1$ if this isn’t possible. The order of output lines should correspond to the order of inputs for which they’re the answer.\n\n### Sample Input 1\n\n```input\n4 2\n100\n4\n1\n3\n```\n\n### Sample Output 1\n\n```output\n-1\n5\n1\n3\n```"
+    },
+    {
+     "day": 1,
+     "number": 10,
+     "paper_label": "Division 1",
+     "title": "Longest Common Subsequence",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "You are given $n$ strings, each a permutation of the first $k$ upper-case letters of the alphabet.\n\nString $s$ is a *subsequence* of string $t$ if and only if it is possible to delete some (possibly zero) characters from the string $t$ to get the string $s$.\n\nCompute the length of the longest common *subsequence* of all $n$ strings.\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 10^{5}$) and $k$ ($1 \\le k \\le 26$), where $n$ is the number of strings, and the strings are all permutations of the first $k$ upper-case letters of the alphabet.\n\nEach of the next $n$ lines contains a single string $t$. It is guaranteed that every $t$ contains each of the first $k$ upper-case letters of the alphabet exactly once.\n\n## Output\n\nOutput a single integer, the length of the longest subsequence that appears in all $n$ strings.\n\n### Sample Input 1\n\n```input\n2 3\nBAC\nABC\n```\n\n### Sample Output 1\n\n```output\n2\n```\n\n### Sample Input 2\n\n```input\n3 8\nHGBDFCAE\nADBGHFCE\nHCFGBDAE\n```\n\n### Sample Output 2\n\n```output\n3\n```\n\n### Sample Input 3\n\n```input\n6 8\nAHFBGDCE\nFABGCEHD\nAHDGFBCE\nDABHGCFE\nABCHFEDG\nDGABHFCE\n```\n\n### Sample Output 3\n\n```output\n4\n```"
+    },
+    {
+     "day": 1,
+     "number": 11,
+     "paper_label": "Division 1",
+     "title": "Condorcet",
+     "task_type": "batch",
+     "time_limit": "2 seconds",
+     "problem": "Consider an election where there are some candidates, one winner, and each voter has a complete ranked preference of the candidates. One possible method of determining the winner is to examine each pair of candidates and see which would win in a head-to-head matchup (*i.e.*, which candidate has more voters that rank them higher than their opponent) and then see if there is a single candidate that wins all their head-to-head matchups. This is called the *Condorcet Method*.\n\nFor simplicity, let `ABC` denote a vote that prefers A over B, and B over C. As an example, imagine that there are three votes: `ABC`, `BAC`, and `CAB`. Then A wins in a head-to-head matchup against B 2:1, and A also wins against C 2:1, so we could declare A the winner overall.\n\nNote that a winner does not always exist; for example, imagine that the three votes were `ABC`, `BCA`, and `CAB` instead. Then A wins against B 2:1, B wins against C 2:1, and C wins against A 2:1. There is no single candidate that wins all their head-to-head matchups.\n\nYou are given the candidates and a set of votes. What is the minimum number of additional voters you would need to add (whose preferences you can individually control) in order to ensure that no overall winner exists? Assume that ties are broken by some tiebreaker you do not control and cannot predict. Therefore, you need to have every candidate lose a head-to-head matchup with some other candidate.\n\n## Input\n\nThe first line of input contains two integers, $n$ ($3 \\le n \\le 5$) and $m$ ($1 \\le m \\le n!$), where $n$ is the number of candidates, and $m$ is the number of vote tally lines. The candidates are represented by the first $n$ upper-case letters of the alphabet.\n\nEach of the next $m$ lines contains a string $s$ and an integer $k$ ($1 \\le k \\le 10^{6}$). These are the vote tallies, which each consist of a string $s$ defining the vote, and an integer count $k$ indicating how many votes of type $s$ are represented by that tally line. The string $s$ describing a vote contains the first $n$ upper-case letters, each exactly once, in some order. The votes in the vote tally lines are unique.\n\n## Output\n\nOutput a single integer, which is the minimum number of additional voters needed to ensure that no overall winner exists.\n\n### Sample Input 1\n\n```input\n3 6\nABC 1\nACB 2\nBAC 3\nBCA 4\nCAB 5\nCBA 6\n```\n\n### Sample Output 1\n\n```output\n6\n```"
+    },
+    {
+     "day": 1,
+     "number": 12,
+     "paper_label": "Division 1",
+     "title": "Kth Subtree",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "You are given an unrooted labeled tree. A subtree is a connected subgraph of this tree. The size of a subtree is the number of nodes in the subtree. Two subtrees are different if there is at least one node which is in one but not the other. The largest subtree is the original tree itself.\n\nCompute the size of the $K^{\\text{th}}$ smallest non-empty subtree.\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 5{,}000$) and $K$ ($1 \\le K \\le 10^{18}$), where $n$ is the number of nodes in the tree, and you’re looking for the size of the $K^{th}$ smallest subtree. The nodes are numbered $1$ through $n$.\n\nEach of the next $n - 1$ lines contains a pair of integers $u$ and $v$ ($1 \\le u, v \\le n, u \\neq v$), which represents an undirected edge between nodes $u$ and $v$. All edges are distinct. It is guaranteed that the edges form a single tree.\n\n## Output\n\nOutput a single integer, which is the number of nodes in the $K^{th}$ smallest non-empty subtree of the input tree. If there are fewer than $K$ non-empty subtrees of the given tree, output $-1$.\n\n### Sample Input 1\n\n```input\n2 1\n1 2\n```\n\n### Sample Output 1\n\n```output\n1\n```\n\n### Sample Input 2\n\n```input\n2 3\n1 2\n```\n\n### Sample Output 2\n\n```output\n2\n```\n\n### Sample Input 3\n\n```input\n5 10\n1 2\n2 3\n3 4\n4 5\n```\n\n### Sample Output 3\n\n```output\n3\n```"
+    },
+    {
+     "day": 1,
+     "number": 13,
+     "paper_label": "Division 1",
+     "title": "Bad Packing",
+     "task_type": "batch",
+     "time_limit": "6 seconds",
+     "problem": "We have a knapsack of integral capacity and some objects of assorted integral sizes. We attempt to fill the knapsack up, but unfortunately, we are really bad at it, so we end up wasting a lot of space that can’t be further filled by any of the remaining objects. In fact, we are optimally bad at this! How bad can we possibly be?\n\nFigure out the least capacity we can use where we cannot place any of the remaining objects in the knapsack. For example, suppose we have $3$ objects with weights $3$, $5$ and $3$, and our knapsack has capacity $6$. If we foolishly pack the object with weight $5$ first, we cannot place either of the other two objects in the knapsack. That’s the worst we can do, so $5$ is the answer.\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 1{,}000$) and $c$ ($1 \\le c \\le 10^{5}$), where $n$ is the number of objects we want to pack and $c$ is the capacity of the knapsack.\n\nEach of the next $n$ lines contains a single integer $w$ ($1 \\le w \\le c$). These are the weights of the objects.\n\n## Output\n\nOutput a single integer, which is the least capacity we can use where we cannot place any of the remaining objects in the knapsack.\n\n### Sample Input 1\n\n```input\n3 6\n3\n5\n3\n```\n\n### Sample Output 1\n\n```output\n5\n```"
+    },
+    {
+     "day": 1,
+     "number": 14,
+     "paper_label": "Division 1",
+     "title": "Exciting Tournament",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "A group of players compete in a no-holds-barred tournament.\n\nEach player has a unique skill level (represented as an integer). In each game, two players play, and the player of higher skill level wins. The player of lower skill level is immediately eliminated from the tournament! The tournament continues until there is only one player left.\n\nDue to scheduling constraints, each player has a limit on the maximum number of games they can play. Interestingly, this is the only constraint that the tournament bracket needs to meet. In other words, the bracket may not necessarily have the shape of a balanced binary tree, as long as every player plays at most their maximum number of games before getting eliminated or winning the entire tournament.\n\nAs a tournament organizer, you are free to choose any valid bracket. Given the list of participants, you wonder how exciting (or not exciting) the tournament can get. Concretely, the *excitement of a game* is defined as the bitwise XOR of the two players’ skill levels. The *excitement of the tournament* is simply the sum of the *excitement* of each game.\n\nCompute the minimum and maximum possible *excitement* values of the entire tournament.\n\n## Input\n\nThe first line of input contains a single integer $n$ ($3 \\le n \\le 100$), which is the number of players in the tournament.\n\nEach of the next $n$ lines contains two integers $s$ ($0 \\le s < 2^{30}$) and $g$ ($2 \\le g < n$). Each line describes a single player; $s$ is the skill level of the player, and the $g$ is the limit on the number of games that player can play.\n\n## Output\n\nOutput two space-separated integers on a single line, which are the minimum and maximum possible *excitement* values of the entire tournament, minimum first.\n\n### Sample Input 1\n\n```input\n4\n41 2\n13 2\n36 3\n17 3\n```\n\n### Sample Output 1\n\n```output\n94 110\n```\n\n### Sample Input 2\n\n```input\n6\n66 5\n628 4\n216 5\n78 4\n230 5\n74 3\n```\n\n### Sample Output 2\n\n```output\n882 2650\n```"
+    },
+    {
+     "day": 1,
+     "number": 15,
+     "paper_label": "Division 1",
+     "title": "Rainbow Numbers",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "Define a *rainbow number* as an integer that, when represented in base $10$ with no leading zeros, has no two adjacent digits the same.\n\nGiven lower and upper bounds, count the number of rainbow numbers between them (inclusive).\n\n## Input\n\nThe first line of input contains a single integer $L$ ($1 \\le L < 10^{10^{5}}$), which is the lower bound.\n\nThe second line of input contains a single integer $U$ ($1 \\le U < 10^{10^{5}}$), which is the upper bound.\n\nIt is guaranteed that $L \\le U$. Note that the limits are not a misprint; $L$ and $U$ can be up to $10^{5}$ digits long.\n\n## Output\n\nOutput a single integer, which is the number of rainbow numbers between $L$ and $U$ (inclusive). Because this number may be very large, output it modulo $998{,}244{,}353$.\n\n### Sample Input 1\n\n```input\n1\n10\n```\n\n### Sample Output 1\n\n```output\n10\n```\n\n### Sample Input 2\n\n```input\n12345\n65432\n```\n\n### Sample Output 2\n\n```output\n35882\n```"
+    },
+    {
+     "day": 1,
+     "number": 16,
+     "paper_label": "Division 1",
+     "title": "Reconstruct Sum",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "On a whiteboard, you have found a list of integers. Is it possible to use all of them to write down a correct arithmetic expression where one of them is the sum of all the others?\n\nYou may not alter the integers in any way (*e.g.*, changing the sign or concatenating).\n\n## Input\n\nThe first line of input contains an integer $n$ ($1 \\le n \\le 10^4$), representing the number of integers on the whiteboard.\n\nThe integers on the whiteboard are given over the next $n$ lines, one per line. Their absolute values are guaranteed to be at most $10^5$.\n\n## Output\n\nPrint a single integer $x$ which is one of the inputs, and is the sum of all the others. If there’s more than one such $x$, output any one. If there are no such values of $x$, output the string ‘`BAD`’.\n\n### Sample Input 1\n\n```input\n4\n1\n6\n3\n2\n```\n\n### Sample Output 1\n\n```output\n6\n```\n\n### Sample Input 2\n\n```input\n4\n-2\n0\n5\n-3\n```\n\n### Sample Output 2\n\n```output\n0\n```\n\n### Sample Input 3\n\n```input\n5\n1\n10\n4\n2\n-3\n```\n\n### Sample Output 3\n\n```output\nBAD\n```"
+    },
+    {
+     "day": 1,
+     "number": 17,
+     "paper_label": "Division 1",
+     "title": "Triangular Collection",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "Call a set of positive integers *triangular* if it has size at least three and, for all triples of distinct integers from the set, a triangle with those three integers as side lengths can be constructed.\n\nGiven a set of positive integers, compute the number of its *triangular* subsets.\n\n## Input\n\nThe first line of input contains a single integer $n$ ($1 \\le n \\le 50$), which is the number of integers in the set.\n\nEach of the the next $n$ lines contains a single integer $x$ ($1 \\le x \\le 10^{9}$). These are the elements of the set. They are guaranteed to be distinct.\n\n## Output\n\nOutput a single integer, which is the number of triangular subsets of the given set.\n\n### Sample Input 1\n\n```input\n5\n3\n1\n5\n9\n10\n```\n\n### Sample Output 1\n\n```output\n2\n```\n\n### Sample Input 2\n\n```input\n10\n27\n26\n17\n10\n2\n14\n1\n12\n23\n39\n```\n\n### Sample Output 2\n\n```output\n58\n```"
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "problems": [
+    {
+     "day": 1,
+     "number": 1,
+     "paper_label": "Division 1",
+     "title": "Circle Bounce",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "You are standing by the wall in a large, perfectly circular arena and you throw a tennis ball hard against some other part of the arena. After a given number of bounces, where does the tennis ball next strike the wall?\n\nMap the arena as a unit circle centered at the origin, with you standing at the point $(-1, 0)$. You throw the ball with a direction given by a slope in the coordinate plane of a rational fraction $a/b$. Each bounce is perfect, losing no energy and bouncing from the wall with the same angle of reflection as the angle of incidence to a tangent to the wall at the point of impact.\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/pacnw-2021-1-1-fig1.png\n\nAfter $n$ bounces, the ball strikes the circle again at some point $p$ which has rational coordinates that can be expressed as $(r/s, t/u)$. Output the fraction $r/s$ modulo the prime $M = 1{,}000{,}000{,}007$.\n\nIt can be shown that the $x$ coordinate can be expressed as an irreducible fraction $r/s$, where $r$ and $s$ are integers and $s \\not\\equiv 0 \\pmod{M}$. Output the integer equal to $r \\cdot s^{-1} \\pmod{M}$. In other words, output an integer $k$ such that $0 \\le k < M$ and $k \\cdot s \\equiv r \\pmod{M}$.\n\nFor example, if we throw the ball with slope $1/2$ and it bounces once, it first strikes the wall at coordinates $(3/5, 4/5)$. After bouncing, it next strikes the wall at coordinates $(7/25, -24/25)$. The modular inverse of $25$ with respect to the prime $M$ is $280{,}000{,}002$, and the final result is thus $7 \\cdot 280{,}000{,}002 \\pmod{M} = 960{,}000{,}007$.\n\n## Input\n\nThe single line of input will contain three integers $a$, $b$ ($1 \\le a, b \\le 10^9$, $\\gcd(a, b) = 1$) and $n$ ($1 \\le n \\le 10^{12}$), where $a/b$ is the slope of your throw, and $n$ is the number of bounces. Note that $a$ and $b$ are relatively prime.\n\n## Output\n\nOutput a single integer value as described above.\n\nNote that Sample 2 corresponds to the example in the problem description.\n\n### Sample Input 1\n\n```input\n1 1 3\n```\n\n### Sample Output 1\n\n```output\n1000000006\n```\n\n### Sample Input 2\n\n```input\n1 2 1\n```\n\n### Sample Output 2\n\n```output\n960000007\n```\n\n### Sample Input 3\n\n```input\n11 63 44\n```\n\n### Sample Output 3\n\n```output\n22\n```\n\n### Sample Input 4\n\n```input\n163 713 980\n```\n\n### Sample Output 4\n\n```output\n0\n```"
+    },
+    {
+     "day": 1,
+     "number": 2,
+     "paper_label": "Division 1",
+     "title": "Shortest Missing Subsequences",
+     "task_type": "batch",
+     "time_limit": "10 seconds",
+     "problem": "Given a string $s$ we say that string $t$ is a *Subsequence* of $s$ if $t$ can be obtained from $s$ by deleting zero or more characters of $s$. Note that $t$ is not necessarily a substring of $s$—that is, $t$ is not necessarily contiguous in $s$, but the characters of $t$ appear in the same order as they do in $s$.\n\nFor a given subset, $v$, of the lowercase English alphabet characters from `‘a’` to `‘z’`, we say that string $u$ is a *Missing Subsequence* of another string $s$ if $u$ is not a *Subsequence* of $s$, but all characters in $u$ and all the characters of $s$ are in the set $v$. A *Shortest Missing Subsequence* of $s$ is a *Missing Subsequence* of $s$ with the smallest length among all *Missing Subsequences* of $s$.\n\nGiven a set of English alphabetic characters, a target string made up of characters from that set, and a list of query strings made up of characters from that set, determine if each of the query strings is a *Shortest Missing Subsequence* of the target string.\n\n## Input\n\nThe first line of input contains a string $v$ ($1 \\le |v| \\le 26$) of lowercase letters, in lexicographical order. Each letter appears at most once. This is the set of alphabetic characters.\n\nThe next line of input contains a string $s$ ($1 \\le |s| \\le 10^6$, $s$ only contains letters from $v$). This is the target string to be queried.\n\nThe next line contains an integer $n$ ($1 \\le n \\le 10^6$). This is the number of queries.\n\nEach of the next $n$ lines contains a string $q$ ($1 \\le |q| \\le 10^6$, $q$ only contains letters from $v$). These are the query strings. The sum of the lengths of all query strings will not exceed $10^6$.\n\n## Output\n\nOutput $n$ lines, one for each query. On each line, output either $1$ if the query string is a *Shortest Missing Subsequence* of the target string, or $0$ if it is not. The outputs must be in the order of the input queries.\n\n### Sample Input 1\n\n```input\nabc\nabcccabac\n3\ncbb\ncbba\ncba\n```\n\n### Sample Output 1\n\n```output\n1\n0\n0\n```"
+    },
+    {
+     "day": 1,
+     "number": 3,
+     "paper_label": "Division 1",
+     "title": "XOR Island",
+     "task_type": "batch",
+     "time_limit": "3 seconds",
+     "problem": "On an island populated entirely with perfect logicians, each islander is wearing a hat that displays a positive integer. Each islander can see all other islanders’ hats, but they cannot see their own hat. An islander has no information about the number on their own hat, other than the fact that it is a positive integer.\n\nOne day, a mysterious message appears in the sky and says “There exist three distinct islanders such that the XOR of the integers on two of their hats is the integer on the hat of the third”. After this message appears, the islanders schedule meetings for several days in a row, one meeting per day. At each meeting any islander who knows for sure that they are part of some triple that satisfies the message will raise their hand.\n\nAssuming that no islanders lie or make mistakes, and each will raise their hand as soon as it is possible for them to know that they are part of a triple, how many days will it take for at least one islander to raise their hand at a meeting?\n\n## Input\n\nThe first line of input contains a single integer $n$ ($3 \\le n \\le 25$), the number of islanders.\n\nEach of the next $n$ lines contains a single integer $a$ ($1 \\le a < 2^{25}$), which are the positive integers on the islanders’ hats.\n\nIt is guaranteed that the input is chosen such that the message in the sky is true; there is at least one triple among the islanders’ hats such that one hat’s integer is equal to the XOR of the integers on the other two hats.\n\n## Output\n\nOutput a single integer, which is the number of daily meetings it will take for some islander to figure out that their hat is part of some XOR triple. It can be proven that at least one person will eventually raise their hand.\n\n### Sample Input 1\n\n```input\n3\n1\n2\n3\n```\n\n### Sample Output 1\n\n```output\n1\n```\n\n### Sample Input 2\n\n```input\n11\n9\n1\n14\n2\n11\n7\n6\n7\n6\n5\n3\n```\n\n### Sample Output 2\n\n```output\n3\n```"
+    },
+    {
+     "day": 1,
+     "number": 4,
+     "paper_label": "Division 1",
+     "title": "Archery Accuracy",
+     "task_type": "batch",
+     "time_limit": "7 seconds",
+     "problem": "You are managing an archery team for a competition. Each team member has their own fixed probability of hitting a target.\n\nThe tournament works in a series of rounds. Your team has the same number of members as there are rounds in the tournament. In each round, exactly one of your team members will participate. Each team member will participate in exactly one round. You, being the manager, get to decide in what order the team members will compete. You must submit the order to the judges before the first round starts.\n\nThe competition has a scoreboard, which shows the total number of hits minus misses. The scoreboard starts at zero at the beginning of the competition, and is cumulative; it does not get reset across rounds. A hit will increase the score by $1$ while a miss will decrease it by $1$. The scoreboard can go below zero.\n\nThe competition organizers have specified a list of strictly increasing positive thresholds, one per round. In each round, the chosen team member will repeatedly shoot at a target until the scoreboard has absolute value equal to the threshold. Remember that the scoreboard does not get reset across rounds.\n\nGiven that you know the thresholds as well as all of your team members’ abilities, find the maximum possible probability that you will end the tournament with a positive number of hits.\n\n## Input\n\nThe first line of input contains a single integer $n$ ($2 \\le n \\le 17$), which is both the number of team members on your team, and the number of rounds of the tournament.\n\nEach of the next $n$ lines contains a single real number $p$ ($0.0 < p < 1.0$), which is the probability that the given team member will hit a target. The probabilities will have at most two digits after the decimal point.\n\nEach of the next $n$ lines contains a single integer $s$ ($1 \\le s \\le 100$), which is the threshold score chosen by the competition organizers for the given round. These values are in strictly increasing order.\n\n## Output\n\nOutput a single real number, which is the maximum probability that you will end the tournament with a positive number of hits. This value must be accurate to within an absolute or relative error of $10^{-6}$.\n\n### Sample Input 1\n\n```input\n4\n0.7\n0.6\n0.4\n0.3\n2\n4\n6\n8\n```\n\n### Sample Output 1\n\n```output\n0.9277221\n```"
+    },
+    {
+     "day": 1,
+     "number": 5,
+     "paper_label": "Division 1",
+     "title": "Problem Set Construction",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "You are a judge, constructing a problem set for a contest. You have a pool of candidate problems. For each problem, you’ve found the probability that a team is able to solve the problem, and the time it will take them to implement the solution if they are able to solve it. All implementation times are distinct.\n\nYou know the strategy that all teams will take when confronted with a problem set. First, they will determine the set of problems they can solve (assume they can do this instantly at the beginning of the contest). Then, they will solve as many of those problems as they can under the time limit. If there are many subsets of problems they can solve under the time limit, they will first break ties by the number of problems they can solve, next they will break ties by minimizing the total time it will take to solve all of those problems.\n\nDefine the *Difficulty* of a problem to be the probability that a team will solve the problem if it is included in a problem set of size $k$ along with $k - 1$ other problems chosen uniformly at random from the pool. Find the *Difficulties* of all the problems.\n\n## Input\n\nThe first line of input contains three integers $n$, $k$ ($1 \\le k \\le n \\le 50$) and $t$ ($1 \\le t \\le 2500$), where $n$ is the number of problems in the pool, $k$ is the number of problems to be chosen for the set, and $t$ is the time limit of the contest.\n\nEach of the next $n$ lines contains a real number $p$ ($0.0 \\le p \\le 1.0$) and an integer $s$ ($1 \\le s \\le t$) describing a problem, where $p$ is the probability that a team is able to solve it, and $s$ is the time to solve. The probabilities will have at most four decimal digits. All times to solve will be distinct.\n\n## Output\n\nOutput $n$ lines, each containing a real number which is the *Difficulty* of the given problem in the order of the input. Each value must be accurate to within an absolute or relative error of $10^{-6}$.\n\n### Sample Input 1\n\n```input\n3 1 100\n0.3432 99\n0.1231 100\n0.5878 1\n```\n\n### Sample Output 1\n\n```output\n0.343200\n0.123100\n0.587800\n```\n\n### Sample Input 2\n\n```input\n3 2 100\n0.3432 99\n0.1231 100\n0.5878 2\n```\n\n### Sample Output 2\n\n```output\n0.242334\n0.065797\n0.587800\n```"
+    },
+    {
+     "day": 1,
+     "number": 6,
+     "paper_label": "Division 1",
+     "title": "Rise and Fall",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "A number is said to *Rise and Fall* if the decimal representation can be broken up into two parts (possibly empty) where the first part has digits in nondecreasing order and the second part has digits in nonincreasing order.\n\nCompute the largest number less than or equal to an input number that rises and falls.\n\n## Input\n\nThe first line of input contains an integer $t$ ($1 \\le t \\le 10^5$), which is the number of test cases.\n\nEach of the next $t$ lines contains a single integer $n$ ($1 \\le n < 10^{100{,}000}$). Each is a single test case.\n\n• Note: that is not a typo. The integer can be up to $10^5$ digits long.\n\nThe sum of the lengths of all input test cases will not exceed $10^5$.\n\n## Output\n\nFor each test case, output a single line with a single integer, which is the largest number less than or equal to the $n$ for that test case that rises and falls.\n\n### Sample Input 1\n\n```input\n2\n29041\n56577\n```\n\n### Sample Output 1\n\n```output\n29000\n56555\n```"
+    },
+    {
+     "day": 1,
+     "number": 7,
+     "paper_label": "Division 1",
+     "title": "Hopscotch 500",
+     "task_type": "batch",
+     "time_limit": "2 seconds",
+     "problem": "Do you remember the new art installation from NAC 2020? Well, that artist is at it again, on a grander scale this time, and the new artwork still inspires you—to play a childish game. The art installation consists of a floor with a square matrix of tiles. Each tile holds a single number from $1$ to $k$.\n\nYou want to play hopscotch on it! You want to start on some tile numbered $1$, then hop to a tile numbered $2$, then $3$, and so on, until you reach a tile numbered $k$.\n\nInstead of the usual Euclidean distance, define the distance between the tile at $(x_1, y_1)$ and the tile at $(x_2, y_2)$ as:\n\n$$\\min\\left[(x_1 - x_2)^2, (y_1 - y_2)^2\\right]$$\n\nYou want to hop the shortest total distance overall, using this new distance metric. Note that a path with no hops is still a path, and has length $0$. What is the length of the shortest path?\n\n## Input\n\nThe first line of input contains two space-separated integers $n$ ($1 \\le n \\le 500$) and $k$ ($1 \\le k \\le n^2$), where the art installation consists of an $n \\times n$ matrix with tiles having numbers from $1$ to $k$.\n\nEach of the next $n$ lines contains $n$ space-separated integers $x$ ($1 \\le x \\le k$). These are the numbers in the art installation.\n\n## Output\n\nOutput a single integer, which is the total length of the shortest path from any $1$ tile to any $k$ tile using our distance metric, or $-1$ if no such path exists.\n\n### Sample Input 1\n\n```input\n10 5\n5 1 3 4 2 4 2 1 2 1\n4 5 3 4 1 5 3 1 1 4\n4 2 4 1 5 4 5 2 4 1\n5 2 1 5 5 3 5 2 3 2\n5 5 2 3 2 3 1 5 5 5\n3 4 2 4 2 2 4 4 2 3\n1 5 1 1 2 5 4 1 5 3\n2 2 4 1 2 5 1 4 3 5\n5 3 2 1 4 3 5 2 3 1\n3 4 2 5 2 5 3 4 4 2\n```\n\n### Sample Output 1\n\n```output\n0\n```\n\n### Sample Input 2\n\n```input\n10 30\n18 13 30 15 18 16 14 1 5 5\n17 18 7 30 14 30 13 14 1 28\n28 24 7 23 9 10 5 12 21 6\n11 16 6 2 27 14 1 26 7 21\n16 2 9 26 6 24 22 12 8 16\n17 28 29 19 4 6 21 19 6 22\n11 27 11 26 13 23 10 3 18 6\n14 19 9 8 17 6 16 22 24 1\n12 19 10 21 1 8 20 24 29 21\n21 29 1 23 23 24 6 20 25 17\n```\n\n### Sample Output 2\n\n```output\n19\n```"
+    },
+    {
+     "day": 1,
+     "number": 8,
+     "paper_label": "Division 1",
+     "title": "Reversibly Cyclic Strings",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "A string $t$ is a *Cyclic Substring* of a string $s$ if there is some rotation of $s$ such that $t$ is a substring of that rotation of $s$.\n\nFor example, if $s$ is `fatcat`, then `atc` and `atf` are both *Cyclic Substrings* of $s$. However, `act` is not a *Cyclic Substring* of $s$.\n\nA string $s$ is *Internally Reversibly Cyclic* if, for every proper substring $t$ of $s$, the reverse of $t$ is a *Cyclic Substring* of $s$.\n\nGiven a string, determine if it is *Internally Reversibly Cyclic*.\n\n## Input\n\nThe single line of input contains a string $s$ ($1 \\le |s| \\le 1{,}000$, $s \\in \\{\\mathtt{a}-\\mathtt{z}\\}^*$)\n\n## Output\n\nOutput a single integer, which is $1$ if $s$ is *Internally Reversibly Cyclic*, $0$ otherwise.\n\n### Sample Input 1\n\n```input\nccca\n```\n\n### Sample Output 1\n\n```output\n1\n```\n\n### Sample Input 2\n\n```input\neeaafbddfaa\n```\n\n### Sample Output 2\n\n```output\n0\n```"
+    },
+    {
+     "day": 1,
+     "number": 9,
+     "paper_label": "Division 1",
+     "title": "Diagonals",
+     "task_type": "batch",
+     "time_limit": "15 seconds",
+     "problem": "Diagonals is a pencil puzzle which is played on a square grid. The player must draw a diagonal line corner to corner in every cell in the grid, either top left to bottom right, or bottom left to top right. There are two constraints:\n\n• Some intersections of gridlines have a number from $0$ to $4$ inclusive on them, which is the exact number of diagonals that must touch that point.\n• No set of diagonals may form a loop of any size or shape.\n\nThe following is a $5 \\times 5$ example, with its unique solution:\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/pacnw-2021-1-9-fig1.png\n\nGiven the numbers at the intersections of a grid, solve the puzzle.\n\n## Input\n\nThe first line of input contains an integer $n$ ($1 \\le n \\le 8$), which is the size of the grid.\n\nEach of the next $n + 1$ lines contains a string $s$ ($|s| = n + 1$, $s \\in \\{\\mathtt{0}, \\mathtt{1}, \\mathtt{2}, \\mathtt{3}, \\mathtt{4}, \\mathtt{+}\\}^{*}$). These are the intersections of the grid, with ‘`+`’ indicating that there is no number at that intersection.\n\nThe input data will be such that the puzzle has exactly one solution.\n\n## Output\n\nOutput exactly $n$ lines, each with exactly $n$ characters, representing the solution to the puzzle. Each character must be either ‘`/`’ or ‘`\\`’.\n\n• Note that Sample 1 corresponds to the example in the problem description.\n\n### Sample Input 1\n\n```input\n5\n+1+2++\n1++11+\n+3+2++\n02+++1\n++3+1+\n+1+++1\n```\n\n### Sample Output 1\n\n```output\n\\\\/\\\\\n\\/\\\\/\n\\\\\\\\\\\n////\\\n//\\\\\\\n```\n\n### Sample Input 2\n\n```input\n3\n++++\n+1+1\n+31+\n+0+0\n```\n\n### Sample Output 2\n\n```output\n/\\/\n///\n/\\/\n```\n\n### Sample Input 3\n\n```input\n4\n+++++\n+3++2\n++3++\n+3+3+\n++2+0\n```\n\n### Sample Output 3\n\n```output\n\\//\\\n\\\\//\n\\\\\\/\n/\\//\n```"
+    },
+    {
+     "day": 1,
+     "number": 10,
+     "paper_label": "Division 1",
+     "title": "Fail Them All!",
+     "task_type": "batch",
+     "time_limit": "2 seconds",
+     "problem": "You are an instructor for an algorithms course, and your students have been saying mean things about you on social media. Those jerks! Being a vengeful and dishonest instructor, you are going to make them pay.\n\nYou have given your students a True/False exam. For each question, each student is allowed to either answer the question or leave the question blank. Each student has answered at least two questions. You want to make sure that every student fails the test, so you are going to alter the answer key so that no student gets more than one answer correct.\n\nIs there an answer key such that every person has at most one submitted answer that is correct? If so, compute the lexicographically minimal such answer key.\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 100$) and $k$ ($2 \\le k \\le 100$), where $n$ is the number of students in the class, and $k$ is the number of questions on the test.\n\nEach of the next $n$ lines contains a string $s$ ($|s| = k$, $s \\in \\{\\mathtt{T}, \\mathtt{F}, \\mathtt{X}\\}^{*}$), which are the answers to the questions, in order, for each student, where ‘`T`’ means True, ‘`F`’ means False, and ‘`X`’ means the student didn’t answer the question. Every student’s answers will have at least two which are not ‘`X`’.\n\n## Output\n\nIf such an answer key can be constructed, output a string of length $k$ consisting of only the characters ‘`T`’ and ‘`F`’, which is the answer key. If more than one such key is possible, output the one which comes first alphabetically (‘`F`’ $<$ ‘`T`’). If no such key exists, instead output `-1`.\n\n### Sample Input 1\n\n```input\n3 3\nFFX\nXFF\nFXF\n```\n\n### Sample Output 1\n\n```output\nFTT\n```\n\n### Sample Input 2\n\n```input\n3 3\nFTX\nXFT\nTXF\n```\n\n### Sample Output 2\n\n```output\nFFF\n```\n\n### Sample Input 3\n\n```input\n4 3\nTTX\nXTT\nTXT\nFFF\n```\n\n### Sample Output 3\n\n```output\n-1\n```"
+    },
+    {
+     "day": 1,
+     "number": 11,
+     "paper_label": "Division 1",
+     "title": "Tournament Seeding",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "You are tasked with seeding a single-elimination tournament for a one-on-one game. The number of players who have registered for the tournament is exactly a power of two, and there will be exactly enough rounds in this tournament to decide a winner. Furthermore, each player has a unique numeric rating in the game known to you; when two players play against each other in a game, the player with the higher rating always wins. As the organizer of the tournament, you would like to make the tournament as exciting for players and spectators as possible. To do that, you wish the tournament to have the following properties:\n\n• The top two (highest rated) players are present in the final round of the tournament, the top four players are present in the semi-final round of the tournament, the top eight players are present in the quarter-final round, and so on. This saves the highest rated games for last.\n• Subject to the above, as many games as possible are “close.” We define a game to be “close” if the difference between the two players’ ratings is less than or equal to some threshold.\n\nGiven the number of rounds, the threshold for “close” games and the ratings of the players, what is the maximum number of “close” games that can happen subject to the above constraints?\n\n## Input\n\nThe first line of input contains two integers $n$ ($1 \\le n \\le 18$) and $k$ ($1 \\le k \\le 10^9$), where $n$ is the number of rounds of the tournament, and $k$ is the rating difference that makes a game “close.”\n\nEach of the next $2^n$ lines contains a single integer $r$ ($1 \\le r \\le 10^9$) denoting the rating of each player. The ratings are guaranteed to be distinct.\n\n## Output\n\nOutput a single line with a single integer, which is the maximum number of “close” games possible in a tournament among these players satisfying the constraints described above.\n\n### Sample Input 1\n\n```input\n2 2\n9\n1\n6\n4\n```\n\n### Sample Output 1\n\n```output\n1\n```\n\n### Sample Input 2\n\n```input\n2 5\n9\n1\n6\n4\n```\n\n### Sample Output 2\n\n```output\n3\n```"
+    },
+    {
+     "day": 1,
+     "number": 12,
+     "paper_label": "Division 1",
+     "title": "Dorm Room Divide",
+     "task_type": "batch",
+     "time_limit": "1 second",
+     "problem": "Bob and Alice are roommates at the International College of Polygonal Chambers (ICPC). To avoid conflict, they’ve agreed to divide their dorm room in half—as closely as possible. However, the room is shaped so irregularly that they need your help!\n\nhttps://raw.githubusercontent.com/Eisatopon/informatics-olympiads-bank/main/images/pacnw-2021-1-12-fig1.png\n\nEach dorm room is a convex polygon, with a single entrance. You need to figure out how to divide this room in half (by area) using a single straight line starting at the door, and terminating on a wall or corner of the room.\n\n## Input\n\nThe first line of input contains a single integer $n$ ($3 \\le n \\le 2 \\cdot 10^{5}$), which is the number of vertices describing the convex polygon.\n\nEach of the next $n$ lines contains two space-separated integers $x$ and $y$ ($-10^{7} \\le x, y \\le 10^{7}$). These are the coordinates of the vertices of the convex polygon, in counterclockwise order. All points will be distinct.\n\nThe door is considered to be a single point located at the first vertex given in the input.\n\n## Output\n\nOutput two space-separated real numbers, which are the $x$ and $y$ coordinates of the other endpoint of the dividing line, such that the area of the room is divided in half. Each coordinate value must be accurate to within an absolute or relative error of $10^{-6}$. Output $x$ first, then $y$.\n\n• Note that Sample 1 corresponds to the example in the problem description.\n\n### Sample Input 1\n\n```input\n5\n7 1\n8 3\n5 5\n2 3\n3 1\n```\n\n### Sample Output 1\n\n```output\n3.5 4\n```\n\n### Sample Input 2\n\n```input\n3\n2 2\n10 3\n6 8\n```\n\n### Sample Output 2\n\n```output\n8 5.5\n```"
+    },
+    {
+     "day": 1,
+     "number": 13,
+     "paper_label": "Division 1",
+     "title": "Tree Hopping",
+     "task_type": "batch",
+     "time_limit": "2 seconds",
+     "problem": "You are given a tree and a permutation of its vertices. It can be proven that for any tree and any pair of source/destination nodes, there is some permutation of the nodes where the first node is the source, the last node is the destination, and the distance between adjacent nodes in the permutation is less than or equal to three.\n\nYour job will be to write a verifier for this property. Given such a permutation and the tree, validate whether the distance between adjacent nodes in the permutation is less than or equal to three.\n\n## Input\n\nThe first line of input contains an integer $t$ ($1 \\le t \\le 50{,}000$), which is the number of test cases.\n\nIn each test case, the first line of input contains an integer $n$ ($2 \\le n \\le 100{,}000$), which is the number of nodes in the tree. The nodes are numbered from $1$ to $n$.\n\nEach of the next $n - 1$ lines contains a pair of integers $a$ and $b$ ($1 \\le a < b \\le n$), representing an edge in the tree between nodes $a$ and $b$.\n\nEach of the next $n$ lines contains an integer $p$ ($1 \\le p \\le n$, all values distinct). This is the permutation of the nodes.\n\nThe sum of the values of $n$ over all test cases will not exceed $100{,}000$.\n\n## Output\n\nFor each test case, output a single line with a single integer, which is $1$ if the given permutation satisfies the constraint that every pair of adjacent nodes in the permutation has distance less than or equal to three in the tree. Output $0$ if the given permutation does not satisfy this constraint.\n\n### Sample Input 1\n\n```input\n2\n5\n1 2\n2 3\n3 4\n4 5\n1\n3\n2\n5\n4\n5\n1 2\n2 3\n3 4\n4 5\n1\n5\n2\n3\n4\n```\n\n### Sample Output 1\n\n```output\n1\n0\n```"
+    }
+   ]
+  },
+  {
    "year": 2022,
    "problems": [
     {
